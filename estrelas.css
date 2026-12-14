@@ -1,0 +1,131 @@
+/* O recorte é exclusivo da cena. O texto vive em uma camada independente. */
+@media(min-width:801px){
+ .intro{max-width:54%}
+ .intro h1{font-size:clamp(62px,min(7.8vw,13.3svh),134px);margin-left:0}
+ .space:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0004,#0007 32%,transparent 57%)}
+}
+@media(min-width:801px) and (max-width:960px){
+ .intro .actions{gap:10px}
+ .intro .button{padding-inline:16px}
+}
+.disk:after{content:"";position:absolute;inset:0;background:url(assets/nebulosa.webp) center/contain no-repeat;mix-blend-mode:screen;opacity:.36;animation:current 44s linear infinite}
+@keyframes current{from{transform:rotate(28deg) scale(.92)}to{transform:rotate(388deg) scale(.92)}}
+.core:after{content:"";position:absolute;inset:-49%;z-index:-1;background:radial-gradient(closest-side,transparent 20%,#72abff45 48%,#326abc1a 68%,transparent);animation:heart 3.8s ease-in-out alternate infinite}
+@keyframes heart{from{transform:scale(.84);opacity:.38}to{transform:scale(1.14);opacity:.97}}
+#beacons circle:nth-child(odd),#beacons use{animation:pulse 2.1s ease-in-out alternate infinite}
+#beacons circle:nth-child(even){animation:pulse 1.4s -.6s alternate infinite}
+.glints{position:absolute;inset:0}
+.glints i{width:2px;height:2px;border-radius:50%;background:#fff;box-shadow:0 0 5px #ccecff,0 0 14px 2px #598afd;animation:glint 5s ease-in-out infinite;position:absolute}
+@keyframes glint{0%,70%,100%{opacity:.12;transform:scale(.5)}28%{opacity:1;transform:scale(1.35)}}
+#traces>path{stroke-dasharray:430 17;animation:draw 20s linear infinite}
+@keyframes draw{to{stroke-dashoffset:-447}}
+.meteors i{position:absolute;top:9%;left:83%;width:clamp(68px,10vw,185px);height:1px;opacity:0;transform-origin:left;background:linear-gradient(90deg,white,#9bc6ff8a,transparent);animation:shoot 13s -1s linear infinite}
+.meteors i:before{content:"";position:absolute;left:-1px;top:-1px;width:3px;height:3px;border-radius:50%;background:white;box-shadow:0 0 7px 2px #88bcff}
+.meteors i:nth-child(2){top:12%;left:58%;animation-delay:4s;animation-duration:21s}
+.meteors i:nth-child(3){top:40%;left:108%;animation-delay:8s;animation-duration:15s}
+@keyframes shoot{
+ 0%,10%,100%{opacity:0}
+ 0%{transform:rotate(-31deg) translateX(0) scaleX(.05)}
+ 1.5%,4%{opacity:.94}
+ 7%{transform:rotate(-31deg) translateX(-29vw) scaleX(1);opacity:0}
+}
+#voyage{position:fixed;inset:0;pointer-events:none;overflow:clip;z-index:-1;background:#010205}
+#voyage canvas{position:absolute;width:100%;height:100%}
+.vapor{position:absolute;inset:-35%;opacity:.21;mask-image:linear-gradient(80deg,#000,transparent 25%,#0002 55%,#000 78%);transition:transform 2.6s ease-out}
+.vapor img{position:absolute;width:max(110vw,100vh);top:45%;left:82%;translate:-50% -50%;animation:current 124s linear infinite}
+section,footer{isolation:isolate}
+section p{color:#c0c4cd}
+.table{background:#0103076e}
+.eyebrow svg{animation:pulse 2.4s infinite alternate}
+section>.eyebrow i{transform-origin:left;animation:rule 5s ease-in-out infinite alternate}
+@keyframes rule{0%{transform:scaleX(.46);background:#76afff99}100%{transform:scaleX(1)}}
+#pauseElsewhere{display:none;position:fixed;right:16px;bottom:16px;z-index:4;background:#06090ee8;min-height:38px;width:38px;height:38px}
+body.reading #pauseElsewhere{display:inline-flex}
+#bestiario,#sacerdotes{scroll-margin-top:26px}
+#results td:first-child{display:table-cell}
+#results td:first-child small{font-weight:400;font-size:13px;margin-top:5px;color:var(--blue)}
+@media(max-width:550px){#results td:first-child{display:block}}
+#selection,#folio,#numeral,#kind{color:#bed3f4;font:14px var(--mono)}
+#collection{margin:24px 0 28px;gap:9px}
+#collection button{padding:0 16px;font-weight:500}
+#plates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+#plates button,#choir button{position:relative;flex-direction:column;background:radial-gradient(ellipse at 50% 40%,#1c2e47a6,#080d15a6 57%,#030406);border:1px solid #cce1ff30;border-radius:19px;padding:22px 12px;overflow:hidden}
+#plates button:hover,#choir button:hover,#choir button[aria-pressed=true]{border-color:#93bdffbb;background:radial-gradient(#273c59,#080e18 72%)}
+#plates button:before{content:"↗";position:absolute;right:17px;top:14px;font-size:21px;color:#b9cbe0;font-weight:400}
+#plates b{font-size:clamp(19px,1.7vw,26px);letter-spacing:-.04em}
+#plates small{font:13px var(--mono)}
+#plates svg.etch,#choir svg.etch,.figure svg.etch{height:auto;width:90%;max-width:254px;display:block;stroke:#bdd2f4;stroke-width:.87;pointer-events:none}
+#plates svg.etch{width:87%;overflow:visible}
+#plates .etch,.figure svg.etch{filter:drop-shadow(0 2px 8px #76aaff27)}
+#plates .etch,.figure svg.etch,#choir svg.etch{fill:none}
+#plates button:nth-child(even){--phase:-1.6s}
+.etch:not(.iconografia) .bodyArt{transform-origin:50% 92%;animation:breathe 3.1s var(--phase,0s) ease-in-out infinite alternate}
+@keyframes breathe{from{transform:scale(1,.995)}to{transform:scale(1.006,1.015)}}
+.etch .shine{filter:drop-shadow(0 0 2px #33aaff) drop-shadow(0 0 5px #287dff)}
+.etch:not(.iconografia) .shine{animation:pulse 1.82s var(--phase,0s) ease-in-out infinite alternate}
+.etch .stardust{animation:floatUp 4.2s var(--phase,0s) linear infinite}
+@keyframes floatUp{0%{opacity:0;transform:translate(-4px,12px)}38%,64%{opacity:.84}100%{opacity:0;transform:translate(4px,-11px)}}
+.figure:before,.figure:after{inset:8% 0}
+.figure:after{inset:16% 10%}
+#inspect{position:fixed;inset:0;margin:auto;width:min(530px,94%);height:max-content;max-height:94dvh;border:1px solid #b1c9f244;border-radius:27px;padding:26px;text-align:center;background:radial-gradient(ellipse at 50% 25%,#172539,#05070c 70%)}
+#inspect .round{font-size:20px}
+#inspect form{position:absolute;top:14px;right:14px;z-index:1}
+#inspect .figure{max-width:min(97%,42vh)}
+#inspect .figure svg{max-width:100%}
+#inspect h3{margin-top:9px}
+#inspect p{font-size:16px;margin-top:12px}
+#inspect .actions{justify-content:center;margin-top:24px}
+#inspect::backdrop{background:#000c}
+#priest{margin-top:20px}
+#mask{max-width:400px}
+#mask svg.etch{max-width:100%}
+#sacerdotes>.eyebrow{margin:68px 0 22px;justify-content:flex-start}
+#sacerdotes>h3{font-size:clamp(32px,3.6vw,52px);letter-spacing:-.055em}
+#pantheon{background:radial-gradient(ellipse at 25% 20%,#1c2c46a6,transparent 52%),#050810cf;margin-top:28px}
+#exhibit{display:grid;grid-template-columns:48% 1fr;gap:5%;align-items:center}
+#effigy{max-width:420px}
+#effigy svg.etch{max-width:100%}
+#exhibit h3{font-size:clamp(42px,5vw,70px);letter-spacing:-.06em;margin:16px 0 4px}
+#epithet{font-size:clamp(20px,1.85vw,28px);letter-spacing:-.03em;line-height:1.2}
+#domain{margin:16px 0 27px;color:#c4d7f5}
+#choir{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin-top:32px}
+#choir button{font-size:14px;font-weight:500;border-radius:12px;gap:8px;padding:12px 4px}
+#choir .bodyArt,#choir .shine,#choir .stardust{animation:none;filter:none}
+#choir .stardust{opacity:.5}
+#choir button[aria-pressed=true]{color:white;box-shadow:inset 0 -2px 0 var(--blue)}
+@media(max-width:900px){
+ #plates{gap:11px}
+ #choir{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+@media(max-width:740px){
+ #plates{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #plates button{padding:16px 5px;gap:6px;border-radius:15px}
+ #plates button:before{font-size:16px;top:7px;right:11px}
+ #plates small{font-size:11px}
+ #plates b{font-size:16px}
+ #collection button{font-size:13px;padding-inline:12px;min-height:40px}
+ #exhibit{grid-template-columns:1fr;gap:6px;text-align:center}
+ #exhibit .actions{justify-content:center}
+ #effigy{max-width:270px}
+ #choir{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+ #choir button{font-size:12px}
+ #pauseElsewhere{top:14px;right:calc(var(--pad) + 115px);bottom:auto;z-index:7}
+ #mask{max-width:290px}
+ .vapor img{width:152vw;left:67%}
+ .disk:after{opacity:.25}
+ .visual .figure{max-width:194px}
+ .etch .shine{filter:drop-shadow(0 0 2px #4aaaff)}
+}
+@media(max-width:490px){
+ #choir{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #inspect{padding:22px 15px}
+ #inspect .actions{gap:7px}
+ #goToProfile{padding-inline:12px;font-size:13px}
+}
+.still *,.still:before,.still:after,.still *:before,.still *:after,body.stop .space *,body.stop #voyage *{animation-play-state:paused!important}
+@media not all{
+ #pauseElsewhere{display:none!important}
+ .vapor{transform:none!important}
+ .disk:after{opacity:.17}
+ .etch .stardust{opacity:.58}
+}

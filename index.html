@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>Progressão de Inimigos · Aetherius Roleplay</title>
+<meta name="description" content="Guia interativo da progressão de inimigos 2.1 de Aetherius. Consulte 234 masmorras, calcule atributos e explore as regiões de Skyrim.">
+<link rel="icon" type="image/webp" href="assets/aetherius-96.webp">
+<link rel="stylesheet" href="universo.css">
+<link rel="stylesheet" href="estrelas.css">
+<script defer src="galaxia.js"></script>
+<script defer src="catalogo.js"></script>
+<script defer src="gravuras.js"></script>
+<script defer src="sistema.js"></script>
+<script defer src="exterior.js"></script>
+<script defer src="viagem.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+ <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></symbol>
+ <symbol id="star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 0C13.4 10 14 10.6 24 12 14 13.4 13.4 14 12 24 10.6 14 10 13.4 0 12 10 10.6 10.6 10 12 0Z"/></symbol>
+ <symbol id="calc" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 7h8M8 12h.1m3.9 0h.1m3.9 0h.1M8 16h.1m3.9 0h.1m3.9 0h.1" stroke-width="2"/></symbol>
+ <symbol id="refresh" viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-.8 6M20 4v6h-6"/></symbol>
+</svg>
+<a class="skip" href="#visao">Pular para o guia</a>
+<header>
+ <div class="wrap row">
+  <a class="brand" href="#inicio" aria-label="Aetherius Roleplay · Início"><img src="assets/aetherius-512.webp" alt="Aetherius Roleplay"></a>
+  <nav aria-label="Navegação principal">
+   <a href="#visao" aria-current="location">Visão geral</a>
+   <a href="#masmorras">Masmorras</a>
+   <a href="#combate">Combate</a>
+   <a href="#mundo">Mundo aberto</a>
+   <a href="#sistema">Sistema</a>
+  </nav>
+  <button class="menu" id="menu" aria-haspopup="dialog">Índice <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></svg></button>
+ </div>
+ <div id="progress"></div>
+</header>
+<dialog aria-labelledby="menuTitle">
+ <div class="row"><h2 id="menuTitle">Índice</h2><form method="dialog"><button aria-label="Fechar" class="round"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button></form></div>
+ <div id="links"></div>
+</dialog>
+<main>
+<div id="inicio">
+ <div class="space" aria-hidden="true">
+  <canvas id="stars"></canvas>
+  <div class="disk"><img id="dust" src="assets/nebulosa.webp" alt="" fetchpriority="high"></div>
+  <canvas id="spiral"></canvas>
+  <div class="meteors"><i></i><i></i><i></i></div>
+  <svg id="traces" viewBox="0 0 1000 620" preserveAspectRatio="none">
+   <path d="m343 52 79 44 63-17 22 62 63 32 20-68-105-26M823 475l82-21 42 63-67 49-57-91-50-24-41 51"/>
+   <g id="beacons"></g>
+  </svg>
+  <div class="core"><img src="assets/aetherius-1024.webp" alt=""></div>
+ </div>
+ <div class="wrap landing">
+  <div class="intro">
+   <div class="eyebrow"><svg aria-hidden="true"><use href="#star"/></svg> Guia interativo <i></i> Versão 2.1</div>
+   <h1>Progressão<br>de Inimigos</h1>
+   <p>Em Skyrim, os inimigos têm nível próprio. Descubra o que espera por você em cada masmorra e como se preparar.</p>
+   <div class="actions">
+    <a class="button primary" href="#visao">Explorar o guia <svg aria-hidden="true"><use href="#down"/></svg></a>
+    <a class="button" href="#combate"><svg aria-hidden="true"><use href="#calc"/></svg> Calculadora</a>
+   </div>
+  </div>
+  <div class="readings">
+   <a href="#masmorras"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m2 38 11-20 6 8 9-17 18 29H2Zm10 0 7-12m3-5 6 3 5-6M6 11h8m-4-4v8"/></svg><span><b>234</b>Masmorras</span></a>
+   <a href="#familias"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 12 30 5l12 19-16 18L5 32l3-20L26 42l4-37"/><g fill="white"><circle cx="8" cy="12" r="2"/><circle cx="30" cy="5" r="2"/><circle cx="42" cy="24" r="2"/><circle cx="26" cy="42" r="2"/><circle cx="5" cy="32" r="2"/></g></svg><span><b>5</b>Categorias</span></a>
+   <a href="#mundo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16"/><path d="M8 24C-18 54 62 17 38 15M14 13l9 3-2 6 6 5-2 4 3 8m8-25-6 4 4 6"/></svg><span><b>1.455</b>Pontos no exterior</span></a>
+   <button class="round" id="motion" aria-label="Pausar animações" title="Pausar animações" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></svg></button>
+  </div>
+ </div>
+</div>
+<div id="voyage" aria-hidden="true"><div class="vapor"><img src="assets/nebulosa.webp" alt=""></div><canvas></canvas></div>
+<div class="chapters wrap">
+<section id="visao" data-label="Visão geral">
+ <div class="split">
+  <div>
+   <h2>Você evolui.<br>O mundo fica.</h2>
+   <p>Antes, os inimigos acompanhavam o nível do jogador. Até um bandido de nível 1 podia derrubar você em dois segundos.</p>
+   <p>Agora, as masmorras têm faixas próprias. O servidor sorteia o nível de cada inimigo quando a área se renova. Essa escolha vale para todos até a próxima renovação. É o que chamamos de mundo <strong>unleveled</strong>.</p>
+  </div>
+  <div class="panel">
+   <h3>O mesmo bandido</h3>
+   <p>Imagine que você volta à caverna depois de treinar. Mude seu nível e compare o nível dele.</p>
+   <label for="player">Seu nível <output id="pl" for="player">26</output></label>
+   <input id="player" type="range" min="1" max="50" value="26">
+   <div id="comparison"></div>
+   <small>Exemplo com um bandido sorteado no nível 5. Trazer um veterano para o grupo também mantém esse valor.</small>
+  </div>
+ </div>
+</section>
+<section id="masmorras" data-label="Masmorras e categorias">
+ <h2>Cinco faixas de dificuldade</h2>
+ <p>O nível indicado é o dos inimigos. O tamanho do grupo é uma recomendação para planejar a expedição. Selecione uma constelação para filtrar o catálogo.</p>
+ <div id="tiers" aria-label="Categorias de masmorras"></div>
+ <small>Cada estrela representa uma família predominante na faixa. O tamanho indica quantas masmorras ela lidera. A barra mostra a participação de cada faixa entre as 234 masmorras. O traço marca a meta de distribuição.</small>
+ <div class="row lookup">
+  <h3>Encontre uma masmorra</h3>
+  <span id="total" role="status"></span>
+ </div>
+ <div class="filters">
+  <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="m16 16 6 6"/></svg><input id="search" type="search" aria-label="Buscar por local, família ou chefe" placeholder="Local, família ou chefe"></label>
+  <select id="category" aria-label="Filtrar categoria"><option value="">Todas as categorias</option></select>
+ </div>
+ <small id="identified" hidden></small>
+ <div id="results"></div>
+ <div class="row pages"><button id="prev">← Anterior</button><span id="page"></span><button id="next">Próxima →</button></div>
+</section>
+<section id="familias" data-label="Famílias e prioridades">
+ <h2>Quem domina o lugar?</h2>
+ <p>Uma família reúne inimigos com características em comum. A família com mais pontos de aparição define quais faixas aquela masmorra pode ocupar. Um visitante de outra família ainda pode dividir a sala com ela.</p>
+ <div class="steps">
+  <article><h3>Contar</h3><p>Cada ponto elegível vale um voto. Magos bandidos contam com bandidos, autômatos com Dwemer e Chaurus com Falmer.</p></article>
+  <article><h3>Encaixar</h3><p>Se a faixa atual é permitida, ela fica. Caso contrário, vale a mais próxima. Em empate ou sem predomínio claro, a anterior permanece.</p></article>
+  <article><h3>Aplicar prioridades</h3><p>Um Centurião eleva o piso para Difícil. Covis de Sacerdotes Dragão ficam em Muito Difícil, mesmo entre bandidos, como em White Ridge Barrow e Creshaw Hollow.</p></article>
+ </div>
+ <div id="bestiario" class="minor">
+  <div class="row"><h3>Bestiário</h3><span id="selection" role="status"></span></div>
+  <p>Abra uma gravura para examinar a criatura e consultar seu perfil.</p>
+  <div id="collection" class="actions" aria-label="Filtrar gravuras"></div>
+  <div id="plates"></div>
+  <div class="row pages"><button id="earlier">← Anterior</button><span id="folio"></span><button id="later">Próxima →</button></div>
+ </div>
+ <dialog id="inspect" aria-labelledby="creature">
+  <form method="dialog"><button class="round" aria-label="Fechar gravura">×</button></form>
+  <div id="drawing" class="figure"></div>
+  <small id="kind"></small><h3 id="creature"></h3><p id="lore"></p>
+  <div class="actions"><button class="round" id="left" aria-label="Gravura anterior">←</button><button class="round" id="right" aria-label="Próxima gravura">→</button><a class="button primary" id="goToProfile" href="#combate">Calcular força</a></div>
+ </dialog>
+ <details open><summary>Faixas por família</summary><div id="limits"></div></details>
+ <details><summary>O que muda nos covis de vampiros?</summary><p>Cinco locais de vampiros dividem a faixa máxima com os covis de sacerdotes. São Bloodlet Throne, Dreadmere Crypt, Haemar’s Shame, Movarth’s Lair e Redwater Den.</p></details>
+ <details><summary>Quem fica de fora?</summary><p>Dragões, Thalmor e cães da morte nunca entram nesses encontros. Em Northwatch, que continua Fácil, bandidos substituem Thalmor em 19 postos. Um draugr ocupa o lugar do dragão de Labyrinthian. O Sacerdote Dragão é um morto-vivo humanoide.</p></details>
+ <details><summary>O que acontece com chefes e postos especiais?</summary><p>Das 7.333 posições, 240 são de chefe. Em 57 masmorras, um inimigo genérico permitido assume essa função. Chefes hostis confirmados, como Jyrik Gauldurson e Vokun, preservam a identidade. Sem candidato permitido, o posto comum fica vazio.</p></details>
+</section>
+<section id="combate" data-label="Calculadora de força">
+ <h2>Calcule a força de um inimigo</h2>
+ <p>O nível define a base. A família, a função em combate e o grau de poder ajustam o resultado. Compare perfis de masmorra em qualquer nível, inclusive fora das faixas habituais.</p>
+ <div class="panel instrument">
+  <div class="controls">
+   <label for="level">Nível do inimigo <output for="level" id="lvl"></output></label>
+   <input id="level" type="range" min="1" max="100" value="38">
+   <label for="family">Família</label><select id="family"></select>
+   <label for="role">Papel</label><select id="role"></select>
+   <label for="grade">Grau</label><select id="grade"></select>
+  </div>
+  <div class="readout">
+   <div class="visual"><div class="figure" id="figure" aria-hidden="true"></div><div class="statgrid" id="stats" role="status"></div></div>
+   <div id="graph"></div>
+   <small>Vida base · níveis 1 a 100 · <span id="mark"></span></small>
+  </div>
+ </div>
+ <div class="split minor">
+  <div><h3>De onde vêm os números?</h3>
+   <p>Entre dois níveis conhecidos, o servidor percorre a mesma fração da diferença de cada atributo. É a interpolação. Se a vida sobe de 46 no nível 1 para 90 no 5, no nível 3 ela chega à metade do caminho, 68.</p>
+   <p>Apenas a vida é arredondada para um inteiro. O dano por segundo é uma referência antes da defesa do alvo.</p>
+  </div>
+  <div><h3>Quanto passa pela defesa?</h3><p>Dano recebido pelo perfil acima a cada 100 pontos de ataque, sem outros bônus.</p><div id="hits"></div></div>
+ </div>
+ <details><summary>Curva base por nível</summary><div id="curve"></div></details>
+ <details><summary>Como aplicar armadura e resistências</summary>
+  <p>Multiplique vida e dano pelos fatores do perfil. Some os ajustes de defesa à base. Se a soma dos ajustes de armadura for negativa e a base ficar abaixo de 80, multiplique essa soma pela base dividida por 80. A calculadora usa equipamento de referência e limita a armadura central entre 0 e 560.</p>
+  <p>Até 500, cada 100 de armadura reduz o dano físico em 16 pontos percentuais. Depois, cada 100 reduz mais dois pontos até o limite de 90% em 1.000. A resistência mágica do perfil chega a 75%. A resistência ao elemento age sobre o que passar pela defesa mágica.</p>
+ </details>
+</section>
+<section id="salas" data-label="Papéis, elites e salas">
+ <h2>A formação de cada sala</h2>
+ <p>O papel depende do equipamento real. Atacantes e guardas lutam de perto ou usam ataques naturais. Um atirador precisa de arco ou besta com munição compatível. Um conjurador precisa de magia ofensiva.</p>
+ <p>O grau soma outra camada de poder. Um guarda de elite, por exemplo, recebe tanto a vida extra da função quanto o reforço de elite.</p>
+ <div class="panel" id="room">
+  <div class="row"><h3>Simulador de sala</h3><button id="rollRoom"><svg aria-hidden="true"><use href="#refresh"/></svg>Nova geração</button></div>
+  <div class="filters">
+   <select id="roomTier" aria-label="Categoria da sala"></select>
+   <select id="capacity" aria-label="Espaço para as frentes"><option value="2">Sala ampla</option><option value="1">Sala compacta</option></select>
+  </div>
+  <div id="formation" aria-live="polite"></div>
+  <small>A · Atacante &nbsp; G · Guarda &nbsp; R · Atirador &nbsp; C · Conjurador &nbsp; ◇ · Elite</small>
+ </div>
+ <p>Cada frente é um grupo que luta junto. Nas faixas altas, a formação prevê duas frentes se houver espaço e postos suficientes. A maquete mostra a formação ideal e sorteia níveis ilustrativos. A masmorra real depende dos pontos existentes e das funções permitidas.</p>
+ <details><summary>Composição por categoria</summary><div id="rooms"></div><p>Na versão 2.1, o pulso de dano periódico, o selo contra dano concentrado e o limite de cura passiva ficam desligados.</p></details>
+ <details><summary>Multiplicadores de papel e grau</summary><div id="factors"></div></details>
+</section>
+<section id="afinidades" data-label="Fraquezas e resistências">
+ <h2>Escolha o elemento certo</h2>
+ <p>Um draugr típico tem fraqueza de 30% a fogo e resistência de 50% a gelo. De cada 100 pontos que atravessam sua defesa mágica, ele recebe <strong>130 de fogo</strong> ou apenas <strong>50 de gelo</strong>.</p>
+ <div class="panel wheel">
+  <div class="figure" id="glyph" aria-hidden="true"></div>
+  <div><small id="position"></small><h3 id="species"></h3><div id="elements" aria-live="polite"></div>
+  <div class="actions"><button class="round" id="back" aria-label="Família anterior">←</button><button class="round" id="forward" aria-label="Próxima família">→</button><a class="button" href="#combate" id="compare">Calcular força ↑</a></div></div>
+ </div>
+ <p>Valores negativos apontam fraqueza. Os positivos reduzem o dano, até 90%. Se a criatura já tem uma afinidade própria, ela prevalece. Fogo também interrompe por quatro segundos a regeneração adicional de 0,6% de vida por segundo de trolls sem regeneração própria.</p>
+ <details><summary>Comparar os 26 perfis e seus atributos</summary><div id="matrix"></div></details>
+</section>
+<section id="chefes" data-label="Chefes e Sacerdotes Dragão">
+ <div class="split">
+  <div><h2>O chefe do baú final</h2>
+   <p>Procure o chefe, também chamado de <strong>boss</strong>, na sala do último baú. Onde o baú final não está identificado, o chefe ocupa o ponto habitual. Os outros inimigos mantêm seus postos.</p>
+   <p>O chefe genérico usa o topo da faixa, com 2,5 vezes a vida, 1,18 vez o dano, mais 35 de armadura e mais 5 pontos percentuais de resistência mágica.</p>
+  </div>
+  <div class="myth"><div id="mask" class="figure" aria-hidden="true"></div><span class="eyebrow">Mítico &nbsp; / &nbsp; Nível 100</span><h3>Sacerdote Dragão</h3><button id="priest">Ver gravura</button></div>
+ </div>
+ <div class="statgrid big"><div><b>13</b>Sacerdotes nomeados</div><div><b>100.000</b>Vida por sacerdote</div><div><b>500</b>Armadura</div><div><b>75%</b>Resistência mágica</div></div>
+ <p>Todo sacerdote é chefe e mantém o dano original. Apenas 20% do dano físico e 25% da magia neutra passam por suas defesas. O servidor calcula os bônus válidos para cada golpe.</p>
+ <div id="durations"></div>
+ <small>Estimativas contra um sacerdote. O modelo pressupõe todos vivos, ataques contínuos e contribuição mágica nos primeiros 110 segundos. A faixa varia com o ritmo dos golpes.</small>
+ <div class="minor" id="sacerdotes">
+  <div class="eyebrow"><svg aria-hidden="true"><use href="#star"/></svg>Gravuras <i></i> Sacerdotes Dragão</div>
+  <h3>Os treze sacerdotes nomeados</h3>
+  <p>Escolha um nome para ver a máscara, o título e o local do encontro. As magias nas gravuras são interpretações artísticas.</p>
+  <div id="pantheon" class="panel">
+   <div id="exhibit" aria-live="polite">
+    <div id="effigy" class="figure"></div>
+    <div><small id="numeral"></small><h3 id="priestName"></h3><strong id="epithet"></strong><p id="domain"></p>
+     <div class="actions"><button id="priestBack" class="round" aria-label="Sacerdote anterior">←</button><button id="priestNext" class="round" aria-label="Próximo sacerdote">→</button><button id="enlarge">Ampliar</button></div>
+    </div>
+   </div>
+   <div id="choir" aria-label="Selecionar Sacerdote Dragão"></div>
+  </div>
+ </div>
+ <details id="notables" open hidden><summary>Outros chefes e seus títulos</summary><div id="bossTitles"></div></details>
+</section>
+<section id="saque" data-label="Saque, ouro e experiência">
+ <div class="split">
+  <div><h2>O que o grupo leva?</h2>
+   <p>O saque, ou <strong>loot</strong>, varia por faixa. A categoria Muito Fácil tem sua própria seleção de itens. O baú final oferece de dois a seis sorteios.</p>
+   <p>Um sacerdote rende <strong>dez itens para dividir</strong>, mesmo com quinze participantes. Cada jogador elegível recebe 500 pontos de experiência, ou XP. Para os demais inimigos, o servidor usa o nível real e as regras do encontro.</p></div>
+  <div id="gold"></div>
+ </div>
+ <details open><summary>Entrega única por geração</summary><p>Imagine que a conexão cai durante o saque. O servidor guarda um recibo e confere o que já entregou antes de concluir a retirada. Mesmo que o pedido se repita, os dez itens continuam sendo dez. Essa propriedade se chama <strong>idempotência</strong>.</p></details>
+</section>
+<section id="mundo" data-label="Mundo aberto e travessia">
+ <h2>O mundo aberto de Skyrim</h2>
+ <p>Em Tamriel e Solstheim, só o servidor cria encontros. Há 1.302 pontos de fauna e sorteios, 152 postos de bandidos em 95 grupos e uma posição para Krosis, no pico original.</p>
+ <div class="panel transit">
+  <svg viewBox="0 0 340 310" role="img" aria-label="Faixa de criação entre dois círculos. O viajante se aproxima do ponto central.">
+   <circle class="zone" cx="170" cy="155" r="80" pathLength="100"/>
+   <g class="paths"><circle cx="170" cy="155" r="144" stroke-dasharray="2 5"/><circle cx="170" cy="155" r="96"/><circle cx="170" cy="155" r="64"/><path d="M12 155h316M170 10v290" stroke-dasharray="1 4"/></g>
+   <text x="170" y="48">6.144</text><text x="170" y="108">4.096</text>
+   <use href="#star" x="160" y="145" width="20" height="20"/>
+   <g id="traveler"><circle r="12" class="halo"/><circle r="5"/></g>
+  </svg>
+  <div>
+   <h3>Simule a travessia</h3>
+   <p>A estrela marca um ponto de aparição. A posição do jogador mais próximo, em azul, define se uma nova criatura pode surgir ali.</p>
+   <label for="distance">Distância horizontal <output id="units" for="distance"></output></label>
+   <input dir="rtl" type="range" id="distance" min="0" max="9600" value="5440" step="32">
+   <div class="row"><button id="walk">Caminhar</button><strong id="state" role="status"></strong></div>
+  </div>
+ </div>
+ <p>Entre <strong>4.096 e 6.144 unidades</strong>, incluindo as bordas, o ponto pode ganhar um inimigo. Mais perto, a criação espera para que ele não surja na sua frente. Depois de aparecer, ele pode se aproximar normalmente.</p>
+ <p>O servidor mantém a criatura ativa até 9.216 unidades, com uma margem de 120 segundos sem observadores. São até 16 novas aparições por ciclo e até 384 personagens ativos no exterior.</p>
+ <details><summary>Fauna do nível 1 ao 50</summary>
+  <p>Os animais usam uma curva própria. Multiplique a vida e o dano da curva pelos fatores da espécie. No nível 50, um mamute tem 1.925 de vida e 36 de dano por segundo. Animais neutros só reagem se provocados. Os que fogem causam zero dano.</p>
+  <div id="wild"></div>
+  <label for="reaction">Comportamento</label>
+  <select id="reaction"><option value="">Todas as espécies</option><option>Neutro</option><option>Agressivo</option><option>Foge</option></select>
+  <div id="animals"></div>
+ </details>
+ <details><summary>Bandidos de estrada</summary>
+  <p>Os grupos se formam perto das rotas, fora da faixa protegida. Se houver poucos postos, o grupo fica menor. O servidor usa apenas as posições existentes.</p><div id="bands"></div>
+ </details>
+ <h3 class="minor">Qual a chance de um encontro raro?</h3>
+ <p>A cada renovação de um ponto terrestre elegível, seis famílias têm 0,25% de chance cada. Troll comum e troll de gelo compartilham 2%. Somados, os encontros especiais representam <strong>3,5%</strong> dos sorteios.</p>
+ <div class="panel">
+  <div class="row"><h3 id="draw" role="status">Sorteio terrestre</h3><div class="actions"><button class="primary" id="once">Sortear 1</button><button id="many">Simular 1.000</button><button id="reset">Zerar</button></div></div>
+  <div id="distribution"></div>
+  <small id="frequency">Simulação independente. Os resultados se acumulam a cada clique.</small>
+ </div>
+ <details><summary>Chances e níveis dos encontros especiais</summary><div id="rare"></div></details>
+</section>
+<section id="mapa" data-label="Mapa e lugares protegidos">
+ <h2>Onde nada nasce</h2>
+ <p>Das 2.061 posições avaliadas após excluir as sedes, saíram 162 pelos portos, 188 pelas cidades e vilas e 256 pelas estradas. A proteção impede novas aparições. Uma criatura em perseguição ainda pode atravessar a borda.</p>
+ <div class="panel atlas">
+  <div class="row"><h3>Mapa estelar</h3><small>Skyrim e Solstheim</small></div>
+  <div id="layers" class="actions" aria-label="Camadas do mapa"></div>
+  <svg viewBox="0 0 900 495" id="map" role="img" aria-label="Desenho esquemático das regiões de Skyrim e Solstheim. As estrelas representam pontos de encontro e os halos marcam locais protegidos."></svg>
+  <small>Ative ou oculte as camadas. As estrelas representam os 1.455 pontos de encontro. Os halos destacam exemplos de áreas protegidas. As posições e as distâncias são ilustrativas.</small>
+ </div>
+ <div class="quad">
+  <article><h3>37 áreas de cais</h3><p>Os três portos de chegada têm raio de 8.192 unidades. Nos demais portos são 6.144 e nos cais avulsos, 4.096.</p></article>
+  <article><h3>53 núcleos urbanos</h3><p>Capitais e Raven Rock têm 6.144 unidades de proteção. Nas vilas e nos demais núcleos o raio é de 4.608.</p></article>
+  <article><h3>Estradas e pontes</h3><p>Os postos ficam a pelo menos 768 unidades das marcas de estrada e do pavimento. Krosis é a exceção junto à trilha de neve.</p></article>
+  <article><h3>Sedes de facções</h3><p>Em Volkihar só o castelo fica protegido. Orphan Rock inclui três áreas e um raio de 6.144 unidades da entrada da Árvore de Sangue.</p></article>
+ </div>
+ <details><summary>Outras sedes protegidas</summary><p>Companheiros, Colégio de Winterhold, Silver Hand em Gallows Rock e Driftshade, Dawnguard, Vigilantes de Stendarr, Irmandade Sombria, Guilda dos Ladrões, Thalmor e Santuário Interior do Vale Esquecido.</p></details>
+</section>
+<section id="invocacoes" data-label="Personagens e invocações">
+ <h2>Quem pode aparecer?</h2>
+ <p>Um NPC é um personagem controlado pelo jogo. Para todos encontrarem a mesma população, o cliente, que é o jogo no seu computador, bloqueia personagens e animais que o Skyrim original colocaria no mapa por conta própria.</p>
+ <div class="quad">
+  <article><h3>População local</h3><p>Moradores, guardas, mercadores e personagens de missão ficam de fora. O jogo mostra os inimigos criados pelo servidor, inclusive chefes hostis nomeados e sacerdotes.</p></article>
+  <article><h3>Fim dos guardas invisíveis</h3><p>O <strong>Enable Parent</strong> é um objeto que controla a ativação de outros elementos. Mesmo ligado a ele, o guarda indevido perde a interação e é desativado. Isso evita alvos invisíveis e preserva o cenário.</p></article>
+  <article><h3>Invocações preservadas</h3><p>Um aliado trazido por magia continua até o fim do efeito, a morte ou o fim do vínculo. Isso vale para familiares, atronachs, Dremora, reanimações e criaturas convocadas por bruxos ou necromantes.</p></article>
+  <article><h3>Poderes de classe</h3><p>Shadow Clone, as duas cópias de Trickster e Unbound Atronach ficam protegidos. O cliente também preserva criaturas comandadas e temporárias. A existência local, por si só, não autoriza cópia para o grupo, saque ou XP.</p></article>
+ </div>
+</section>
+<section id="ciclo" data-label="Reaparecimento e gerações">
+ <h2>Quando eles voltam?</h2>
+ <p>Uma <strong>geração</strong> é o ciclo em que cada posto mantém as escolhas feitas pelo servidor. O perfil reúne nível, família, equipamento, papel, grau e atributos. Sair e entrar de novo preserva essas escolhas.</p>
+ <div class="panel">
+  <div class="row"><h3>Linha do tempo</h3><select id="mode" aria-label="Cenário da linha do tempo"><option value="12">Masmorra concluída · 12 h</option><option value="3">Masmorra incompleta · 3 h</option><option value="1">Exterior · 1 h</option></select></div>
+  <div id="timeline"></div><p role="status" id="moment"></p>
+ </div>
+ <p>Dentro da masmorra, mortos só voltam com a geração seguinte. O prazo conta com a área vazia. No exterior, a hora começa na morte e o sorteio seguinte depende de alguém na faixa de ativação.</p>
+ <p>A preparação da masmorra começa na aproximação da porta, quando identificada. Postos internos a menos de 2.048 unidades de alguém na mesma área aguardam. Um inimigo vivo que perdeu os observadores pode voltar à origem respeitando a distância de segurança. Isso mantém a geração atual.</p>
+</section>
+<section id="sistema" data-label="Cliente e servidor">
+ <h2>O servidor decide</h2>
+ <p>O cliente envia a intenção de atacar e mostra a resposta. O servidor valida o alvo, calcula o dano e determina o resultado. Selecione uma etapa para seguir um golpe até a recompensa.</p>
+ <div class="panel">
+  <div id="pipeline" aria-label="Fluxo de uma ação"></div>
+  <p id="explanation" role="status"></p>
+  <button id="advance">Próxima etapa →</button>
+ </div>
+ <p>O <strong>host</strong> é o participante que ajuda a sincronizar o comportamento de uma criatura entre telas. Trocar de host mantém o perfil e a recompensa. O servidor decide quem aparece, em qual lugar e por quanto tempo.</p>
+</section>
+<section id="testes" data-label="Testes e validação">
+ <h2>Como foi testado</h2>
+ <p>Doze grupos de verificações locais combinaram o servidor, o banco de dados, os componentes de combate e simulações de jogadores. Os testes abaixo distinguem as medições locais do roteiro em jogo.</p>
+ <div id="trials"></div>
+ <h3 class="minor">Roteiro no servidor oficial</h3>
+ <div class="steps">
+  <article><h3>1 jogador</h3><p>Observar progressão inicial, caça, distância de aparição e retorno à área. Conferir a mira e a interação nas cinco cidades.</p></article>
+  <article><h3>5 jogadores</h3><p>Explorar o Médio e comparar níveis, posições e duração das lutas. Alternar observadores para acompanhar reanimações e invocações até o fim do efeito.</p></article>
+  <article><h3>10 jogadores</h3><p>Dividir as frentes das faixas altas, enfrentar um sacerdote e conferir o tempo, os dez itens compartilhados e a experiência individual.</p></article>
+ </div>
+</section>
+<section id="glossario" data-label="Glossário">
+ <h2>Glossário</h2>
+ <dl id="terms"></dl>
+</section>
+</div>
+</main>
+<footer class="wrap row">
+ <img src="assets/aetherius-512.webp" alt="Aetherius Roleplay">
+ <span>Progressão de Inimigos · Versão 2.1</span>
+ <a href="#inicio" class="button">Voltar ao topo ↑</a>
+</footer>
+</body>
+</html>
