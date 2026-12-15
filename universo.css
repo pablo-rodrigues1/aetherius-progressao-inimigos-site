@@ -206,12 +206,6 @@ td:first-child{color:#fff;font-weight:600}
 .statgrid.big b{font-size:clamp(32px,4vw,68px)}
 #graph{margin-top:32px;background:repeating-linear-gradient(0deg,#ffffff0e 0 1px,transparent 1px 25%)}
 #dot{filter:drop-shadow(0 0 4px #739dff)}
-#formation{text-align:center;padding:12px 0 28px;border-block:1px solid var(--line);background:radial-gradient(ellipse,#1a284957,transparent 68%)}
-.front>div{display:flex;align-items:center;justify-content:space-evenly;max-width:560px;margin:20px auto;position:relative}
-.front>div:before{content:"";position:absolute;top:24px;width:67%;border-top:1px solid #bad4ff69}
-.front span{font-size:13px;color:var(--muted);position:relative}
-.front b{font-size:16px;display:grid;place-items:center;width:48px;height:48px;color:white;background:#111622;border:1px solid #a0bcf988;border-radius:50%;margin-bottom:12px}
-.elite:before{content:"";width:40px;height:40px;position:absolute;transform:rotate(45deg);border:1px solid var(--blue);box-shadow:0 0 16px #80aaff40}
 .wheel,.myth{background:radial-gradient(ellipse at 33% 50%,#121a2a,transparent 63%)}
 #position{font:14px var(--mono);margin:0 0 14px}
 #elements{margin:26px 0;display:flex;gap:12%;color:var(--muted)}
@@ -328,7 +322,7 @@ td:first-child{color:#fff;font-weight:600}
  .visual .figure{max-width:150px}
  .visual .statgrid{padding-left:12px}
  .statgrid div{font-size:13px}
- #gold td,#gold th,#limits td,#limits th,#durations td,#durations th,#curve th,#curve td,#wild th,#wild td,#rooms th,#rooms td{padding:13px 5px;font-size:14px;min-width:0}
+ #gold td,#gold th,#limits td,#limits th,#durations td,#durations th,#curve th,#curve td,#wild th,#wild td{padding:13px 5px;font-size:14px;min-width:0}
  .table{overflow:visible}
  .table table,.table tbody,.table tr,.table td{display:block;width:100%!important}
  .table thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
@@ -338,16 +332,12 @@ td:first-child{color:#fff;font-weight:600}
  .table td:first-child{font-size:16px!important;text-align:left}
  .table td:first-child:before{display:none}
  .table td:first-child button{padding:4px 12px;font-size:14px}
- #rooms td:last-child{line-height:1.45}
  #timeline{margin-top:24px}
  #timeline:before{top:19px}
  #timeline button{font-size:12px;padding:0}
  #timeline span,#pipeline span{width:38px;height:38px}
  #pipeline button{font-size:12px;padding:0}
- #map{width:calc(100% + 24px);margin-left:-12px}
  #map text{font-size:24px}
- .front b{width:42px;height:42px}
- .elite:before{width:35px;height:35px}
  .actions{gap:8px}
  #many,#once,#reset{font-size:13px;padding:0 13px}
  .wheel .button{padding:0 11px;font-size:13px}
@@ -361,9 +351,3 @@ td:first-child{color:#fff;font-weight:600}
  #pipeline{grid-template-columns:1fr 1fr}
 }
 .stop *, .stop *:before,.stop *:after{animation-play-state:paused!important}
-@media not all{
- html{scroll-behavior:auto}
- *,*:before,*:after{animation:none!important;transition:none!important}
- .figure,.figure svg,#tiers button:hover svg{transform:none!important}
- #spiral,#motion{display:none}
-}

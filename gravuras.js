@@ -284,14 +284,86 @@ const gravura=(()=>{
      l('M6 15 10 52 20 73M1 34 15 26'),1,1,-(n%4)*6))+
      seq(3+n%3,i=>gem(0,149+14*i,6-i*.65));
    const robes=g(0,8,cape,1+(n%4)*.09,1.08)+g(0,4,robe,1,1.05)+vest;
-   return aura+g(0,0,robes+pair(arm)+(n%3===1?ribcage:torso)+belt+costume+focus+spell+hood+mask,n%2?-1:1,1);
+   return aura+g(0,0,robes+pair(arm)+(n%3===1?ribcage:torso)+belt+costume+focus+spell+hood+(n===9?skull:mask),n%2?-1:1,1);
  }
+ // Gravuras da 2.2. Uma matriz por classe, com equipamentos e silhuetas próprios.
+ const scaleMail=pair(seq(5,j=>g(0,j*5,seq(4,i=>g(4+i*5,89,p('M-3 0 3 0 3 3 0 6 -3 3Z',2))),1,1,-14)));
+ const platesArm=pair(seq(4,i=>g(35+i*2,57+i*7,p('M-9 2 6 -3 17 3 21 15 9 8 -4 11Z',3)+dark('M-4 5 6 1 15 6')+dot(9,4,1.4))));
+ const surcoat=pair(p('M0 67 12 56 33 65 23 112 30 160 38 202 15 177 10 204 0 181Z',6)+
+   l('M4 78 15 111 14 147 29 190M22 75 17 112 21 149 27 166M3 162 9 188 10 166')+ridge(9,83,6,0,5,10));
+ const falcon=pair(p('M0 93 7 72 30 67 16 80 26 77 8 93 11 100 0 112Z',3)+dark('M3 91 10 76 20 73M4 97 14 86'))+gem(0,90,6);
+ const ward=human(helm+pair(shards(9,25,38,.69)),platesArm+mantle,blade,kilt,
+    g(-15,-12,shield,1.08,1.13)+g(59,37,falcon,1.08,1.08,-3),
+    g(0,-7,cape,1.3,1.16),torso+scaleMail+falcon);
+ const beard=pair(p('M0 51 11 45 14 40 15 60 7 78 6 65 0 84Z',2)+ridge(4,54,5,0,3,7));
+ const crossBelt=p('M-38 63 -25 58 27 115 21 124Z',1)+ridge(-27,73,8,6,6,9)+g(0,88,gem(0,0,7));
+ const executioner=human(face+beard+horns+p('M-18 35 -19 21 -3 11 17 20 20 36 0 30Z',2)+gem(0,23,5),
+    fur+pair(g(35,57,skull,.38)),g(-8,-16,axe,1.03,1.09),kilt,
+    pair(seq(3,i=>g(24+i*5,139+i*4,p('M0 0 7 4 8 26 2 19Z',3)))),
+    '',torso+scaleMail+crossBelt);
+ const quiver=g(25,62,p('M-10 -11 10 -11 7 66 -8 66Z',1)+seq(5,i=>g(i*4-8,0,
+    l('M0 2V-43')+p('M0 -25 -3 -31 -3 -43 0 -39 3 -43 3 -31Z',3),1,1,i*6-12)),1,1,29);
+ const bow=g(-67,147,p('M-19 -97Q22 -82 5 -25L3 20Q26 71 -27 107Q9 68 -2 30L-4 -21Q7 -76 -19 -97Z',3)+
+   l('M-19 -97 -27 107M-7 -83Q12 -63 0 -25M-18 94Q15 64 2 27')+ridge(-4,-10,6,0,4,7)+pair(g(-2,24,gem(0,0,4))));
+ const scout=human(hood+g(0,12,face,.77),fur,bow,kilt,
+   g(66,147,l('M0 -72V71')+p('M-4 -65 0 -82 4 -65Z',3)+ridge(-4,54,5,0,4,8),1,1,20),
+   quiver+g(0,10,cape,.78,.8),surcoat+crossBelt);
+ const knives=pair(g(66,149,p('M-2 -18 2 -18 3 6 13 3 10 11 4 12Q13 53 -9 78Q-1 49 -5 13L-14 9 -11 4 -3 8Z',3)+l('M0 14Q5 48 -6 68')+gem(0,9,4),1,1,-22));
+ const shadow=human(hood+p('M-16 41 0 45 15 41 12 55 0 67 -14 56Z',1)+ridge(-9,51,3,2,4,14),
+   pair(p('M0 66 38 46 52 61 8 89 0 83Z',5)+ridge(17,69,4,6,-4,9)),knives,kilt,
+   g(0,4,crossBelt,-1,1),p('M-28 64Q-30 112 -96 152L-58 140 -90 182 -51 160 -61 186 23 126Z',6),surcoat+crossBelt);
+ const nimbus=(n,r)=>'<g fill="none" stroke="#97c5ff"><circle r="'+r+'"/><circle r="'+(r+4)+'" stroke-dasharray="1 3"/>'+
+   seq(n,i=>g(0,0,g(0,-r,p('M0 -8 3 0 0 6 -3 0Z',3)),1,1,360*i/n))+'</g>';
+ const hymnal=pair(p('M5 67 20 51 52 46 44 58 59 55 41 72 17 84Z',3)+
+   seq(4,i=>l('M'+(11+i*4)+' 68l18 -11 -5 9 7 -3')));
+ const herald=human(hood+g(0,7,face,.82)+pair(p('M0 34 18 14 16 29Z',3))+gem(0,28,4),
+   hymnal,staff,robe,g(69,103,nimbus(8,23)+glow(star(0,0,20))),
+   g(0,66,nimbus(16,54))+cape,surcoat+falcon);
+ const lightning=pair(g(71,114,bolt+seq(5,j=>g(0,0,l('M-5 1 -17 -16 -7 -24 -10 -38','#cdf2ff',1.3),1,1,j*67))+star(0,-8,10),.94,.94,8));
+ const wizard=human(hood+face+beard+gem(0,21,5),mantle,lightning,robe,seq(6,i=>gem(0,148+i*11,5-i*.45)),
+  g(0,94,nimbus(9,70))+cape,surcoat);
+ const spellsword=human(helm+pair(p('M9 24 34 4 27 31 16 39Z',3)+l('M13 29 27 15 20 31')),
+  platesArm,blade,robe,orb+g(71,103,nimbus(5,26))+g(-68,141,l('M0 -40 -10 -55 4 -71 -6 -87 0 -118','#c7efff',1.7),1,1,-15),cape,torso+falcon);
+ const boneChain=pair(seq(5,i=>g(4+i*5,92-i*4,p('M-2 0 -3 10 1 18 3 1Z',3))));
+ const death=human(hood+g(0,11,skull,.8),pair(shards(32,77,40,1)+shards(39,77,66,.91)),staff,robe,
+  g(68,102,nimbus(7,25)+g(0,-34,skull,.9))+pair(g(15,124,skull,.44)),cape,ribcage+boneChain);
+ const caller=human(helm+horns+pair(shards(9,27,12,.78)),mantle+pair(shards(36,77,55,.96)),pair(g(72,103,
+    nimbus(3,24)+p('M0 -23 20 11 -20 11Z',5)+gem(0,0,10))),robe,seq(3,i=>g(0,158+i*21,nimbus(4,7))),
+    g(0,125,nimbus(12,96))+cape,surcoat+boneChain);
+ const classes=[ward,executioner,scout,shadow,herald,wizard,spellsword,death,caller];
+
+ // Conjunto de Miraak. A túnica, o gume e a máscara têm incisões desenhadas à parte.
+ const tentacleMask=pair(p('M0 20Q11 19 16 31L14 47 8 53 5 62 0 63Z',3)+
+   p('M2 35Q10 36 15 30L12 40 5 42Z',0)+eye(8,38,.7)+
+   p('M11 42Q21 43 17 58Q14 69 20 73Q11 72 13 58Q15 46 10 48Q4 51 11 63Q13 72 6 79Q9 70 5 62Q1 48 8 44Z',2)+
+   l('M3 23 12 29 4 31M16 49Q18 52 15 61M7 49Q3 53 8 64')+
+   seq(4,i=>l('M'+(3+i*2)+' 33l2 -1')))+
+   p('M0 18 4 30 1 41 4 50Q1 57 3 64L0 73 -3 62 -4 49 -1 40 -4 28Z',3)+dark('M0 24V38M0 46V61');
+ const raiment=pair(p('M0 55Q26 44 41 67L25 115 30 150Q46 212 59 251L38 242 28 254 12 241 0 259Z',6)+
+   p('M6 117Q24 165 24 225L17 248 4 233Z',5)+
+   seq(4,i=>g(i*4,0,l('M16 150Q27 209 40 232L33 230 30 237','#a0b4cd',.66)))+
+   l('M3 130 8 223 17 237 21 221M20 154 30 187 33 202')+
+   seq(8,i=>g(0,3*i,p('M0 103 22 94 23 101 0 108Z',2)))+
+   p('M0 130 8 124 13 221 0 248Z',2)+l('M3 133 9 217 2 235')+
+   seq(8,i=>g(0,139+10*i,l('M0 0 5 4 0 8'))));
+ const collar=pair(p('M0 71Q10 49 27 48Q48 50 58 78L44 72 35 87 29 72 0 107Z',2)+
+   seq(6,i=>g(0,i*4,l('M1 80Q22 48 31 54L49 64 38 60 34 68','#d5e7ff',.65)))+
+   p('M0 93 11 79 29 69Q20 91 0 102Z',1)+ridge(4,90,6,3,-2,6));
+ const abyss=g(-67,147,p('M-3 -19 3 -19 3 9Q22 -1 20 -14Q28 10 5 20Q13 63 -9 125Q-4 79 -7 25Q-26 21 -20 1Q-15 14 -4 9Z',2)+
+   p('M-6 19Q-9 73 -9 125Q-1 67 0 18Z',3)+
+   seq(11,j=>g(4-j*j*.078,23+j*7,p('M-3 0Q3 1 10 -6L2 6 -2 8Z',2)+dot(0,2,1,8),1-j*.038,1))+
+   l('M-6 15Q3 28 -8 104M-13 12Q-9 19 4 15')+gem(0,14,5),1,1,14);
+ const gauntlets=pair(seq(6,i=>g(51+i*2,111+i*5,p('M-7 3 10 -6 13 1 -6 9Z',2)+l('M-4 5 10 -2')))+
+   g(65,148,p('M-10 -6 4 -10 12 0 10 7 3 13 -6 7Z',2)+ridge(-3,1,4,2,2,9)));
+ const miraak=g(0,0,cape,1.23,1.1)+boots+pair(arm)+raiment+collar+belt+gauntlets+abyss+
+   p('M0 5Q-19 7 -24 36L-32 56 -16 66 0 70 18 66 30 53 20 22Q12 5 0 5Z',6)+
+   pair(p('M0 15Q15 15 20 46L14 55 0 65Z',0)+l('M2 11Q20 13 24 49L18 57'))+tentacleMask;
  const plates=[bandit,mage,riekling,draugr,bones+ribcage+skull+blade,vampire,falmer,chaurus,warlock,demon,
    dwemer,sphere,ballista,centurion,fire,ice,storm,wraith,giant,bear,troll,wolf,cat,spider,crab,rat,
-   priest(13),forsaken,ghost,g(0,0,crone,.91,1),spriggan,were,mammoth];
+   priest(13),forsaken,ghost,g(0,0,crone,.91,1),spriggan,were,mammoth,...classes];
  const dust=seq(26,i=>star(Math.cos(i*7)*(70+Math.sin(i*.61)*28),20+i*10,1.1+(i%4)));
  return (i,n=-1)=>{
-   const art=n>=0?priest(n):plates[i];
+   const art=n===8?miraak:n>=0?priest(n):plates[i];
    return '<svg viewBox="-125 -6 250 304" class="etch'+(i===26?' iconografia':'')+'" aria-hidden="true" stroke="#bdd2f4" stroke-width=".87" stroke-linecap="round" stroke-linejoin="round">'+
     '<g class="stardust">'+dust+'</g><ellipse cx="0" cy="274" rx="83" ry="9" stroke="#9abaff55" fill="none"/>'+
     '<ellipse cx="0" cy="274" rx="65" ry="4" stroke="#aad5ff55" fill="#aecbff0c"/>'+

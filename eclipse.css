@@ -1,0 +1,125 @@
+/* Atlas 2.2 */
+.jump{color:white;border-bottom:1px solid var(--blue)}
+#population,#waves{margin-top:30px}
+#population td:last-child{color:white;font-weight:600}
+#results td:first-child{width:31%}
+#results td:nth-child(2){width:23%}
+#deck,.apex,.trophies,#formation{display:grid;align-items:center;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+#deck,.ritual{background:radial-gradient(ellipse at 24% 32%,#193455a6,transparent 45%),#04060bd9}
+#classArt{max-width:405px}
+#classArt:before,#effigy:before{inset:auto;width:92%;height:auto;aspect-ratio:1}
+#classArt svg.etch{width:100%;max-width:100%}
+#dossier h3{font-size:clamp(40px,4vw,64px);margin-top:12px;letter-spacing:-.055em}
+#dossier .statgrid{margin:25px 0;gap:14px;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--line);padding:18px 0}
+#dossier b{font-size:clamp(21px,1.97vw,30px)}
+#deck .actions,#casters{gap:9px}
+#lineup{grid-column:1/-1;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:7px}
+#lineup button{border-radius:12px;flex-direction:column;gap:4px;padding:9px 0;font-size:clamp(12px,1vw,14px);font-weight:500;border-color:var(--line)}
+#lineup svg.etch,#familiar svg.etch,#throne svg.etch{width:100%;height:auto;stroke:#bdd2f4;stroke-width:.87;fill:none}
+#lineup span{min-height:2.5em;display:grid;align-items:center}
+#lineup .etch *,#throne .etch *{animation:none!important}
+#lineup .shine{filter:none}
+#lineup button[aria-pressed=true],#casters button[aria-pressed=true],#lineup button:hover{border-color:#9ac3ff;background:linear-gradient(#85adfe21,#5785ce35);box-shadow:inset 0 -2px #9bbefb}
+#summon,#throne{position:relative;isolation:isolate;aspect-ratio:1;width:100%;margin:auto;display:grid;place-items:center}
+#summon{max-width:405px;background:radial-gradient(closest-side,#8ac7ff44,transparent)}
+#sigil,.corona{position:absolute;inset:0;z-index:-1}
+#sigil svg,.corona svg{animation:orbit 80s linear infinite;transform-box:view-box;transform-origin:center}
+#sigil svg,.corona svg{width:100%;height:auto}
+#sigil{filter:drop-shadow(0 0 4px #498eff)}
+#summon:before{content:"";position:absolute;inset:4%;border:2px solid #c4e2ff;border-radius:50%;box-shadow:0 0 28px #6faaff,inset 0 0 25px #539eff;animation:gate 6s ease-out infinite}
+@keyframes gate{0%,75%{transform:scale(.26);opacity:0}90%{opacity:.7}100%{transform:scale(1);opacity:0}}
+#familiar{width:61%;animation:rise 6s infinite;filter:drop-shadow(0 0 12px #9bccff69)}
+@keyframes rise{0%{opacity:.35;transform:translateY(6%);filter:brightness(2)}13%,76%{opacity:1;transform:none}98%,100%{opacity:.35;transform:translateY(-5%)}}
+#waveCount{margin-top:26px}
+#waveCount>div{display:flex;gap:6px;margin-top:12px}
+#waveCount i{flex:1;height:6px;background:#ffffff25;border-radius:5px;position:relative;overflow:hidden}
+#waveCount i:after{content:"";position:absolute;inset:0 auto 0 calc(var(--from) * 100%);width:100%;background:#e4f3ff;box-shadow:0 0 11px #659dff;transform-origin:left;animation:wave var(--total) steps(var(--cap),end) infinite}
+@keyframes wave{from{transform:scaleX(0)}to{transform:scaleX(var(--cap))}}
+#route{background:radial-gradient(ellipse,#152d504d,transparent 73%),repeating-linear-gradient(#b2cfff0a 0 1px,transparent 1px 28px),repeating-linear-gradient(90deg,#b2cfff0a 0 1px,transparent 1px 28px)}
+#route svg{width:100%}
+.trail{animation:traceRoute 2s linear infinite}
+@keyframes traceRoute{to{stroke-dashoffset:-48}}
+.markers{filter:drop-shadow(0 0 4px #679fff)}
+.legend{font-size:14px;color:#cfdaed;padding:18px 0}
+#formation,.trophies{align-items:start;grid-template-columns:repeat(3,minmax(0,1fr));gap:4%;text-align:left}
+#formation{padding:24px 0;background:none}
+#formation small{margin:5px 0}
+#formation strong{font-size:22px}
+#formation p{font-size:15px;margin:0}
+#exhibit{grid-template-columns:45% minmax(0,1fr)}
+#domain{margin-bottom:16px}
+#relic{border-top:1px solid var(--line);padding:18px 0 24px}
+#relic p{margin-top:5px}
+#divino{isolation:isolate}
+#divino:before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse 60% 40% at 24% 31%,#20427880,transparent)}
+.apex{gap:5%}
+#throne{aspect-ratio:.85;background:radial-gradient(closest-side,#254a8059,transparent)}
+#throne:before{content:"";position:absolute;width:62%;aspect-ratio:1;border-radius:50%;top:10%;z-index:-1;background:radial-gradient(circle at 48% 60%,#020305 56%,#13253e 69%,#fff 71%);box-shadow:0 -2px 3px 1px #fff,0 -4px 24px 4px #adcdff,0 -6px 72px 6px #5299ff8c}
+#throne .corona{inset:-1% 1% auto;opacity:.78}
+#throne .corona svg{animation-duration:133s}
+#throne svg.etch{width:93%;filter:drop-shadow(0 6px 16px #010204)}
+#divino h2{font-size:clamp(76px,9vw,143px);letter-spacing:-.082em;margin:12px 0 0}
+.health{margin:30px 0;padding:22px 0;border-block:1px solid #acccff55;color:#c7d4e7}
+.health b,#survival{color:white;font-size:clamp(36px,4.1vw,62px);font-weight:600;letter-spacing:-.055em;line-height:1.12;text-shadow:0 0 28px #689aff66}
+#divino .statgrid{gap:20px}
+#divino .statgrid b{font-size:clamp(26px,2.4vw,38px)}
+#divino small{margin-top:10px}
+.trophies{background:linear-gradient(116deg,#13254199,#070910 47%);border-color:#accbff59}
+.trophies h3{font-size:clamp(23px,2.1vw,34px)}
+@media(max-width:1100px){
+ #lineup{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #lineup button{flex-direction:row;font-size:14px;gap:10px}
+ #lineup span{min-width:100px;text-align:left}
+ #lineup svg.etch{max-width:88px}
+ #dossier .statgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #exhibit h3{font-size:clamp(36px,4.6vw,52px)}
+ #deck{grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr)}
+ #casters button{padding:0 14px}
+}
+@media(max-width:800px){
+ #deck,.apex,.trophies,#exhibit{grid-template-columns:minmax(0,1fr);gap:24px}
+ #classArt,#summon{max-width:260px}
+ #lineup{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #lineup button{flex-direction:row;padding:6px 0}
+ #lineup svg.etch{max-width:52px}
+ #lineup span{min-width:0;text-align:center}
+ #lineup button{font-size:12px;gap:4px}
+ #deck,.ritual{background:radial-gradient(ellipse 80% 350px at 50% 13%,#213f667d,transparent),#04060be8}
+ #throne{max-width:375px}
+ #divino:before{background:radial-gradient(ellipse 68% 380px at 50% 14%,#20427880,transparent)}
+ #divino h2{font-size:clamp(72px,18vw,104px)}
+ #deck .actions,#casters{justify-content:center}
+ #deck .button{padding:0 12px}
+ #dossier h3{font-size:36px}
+ #exhibit{text-align:center}
+ #exhibit .actions{justify-content:center}
+}
+@media(max-width:600px){
+ #lineup button{flex-direction:column}
+ #results td:first-child{display:block}
+ #formation{grid-template-columns:1fr;gap:16px}
+ #formation small{display:inline-block;margin-left:14px}
+ #formation strong{font-size:18px}
+ .legend{gap:6px}
+ #deck .actions,#casters{gap:6px}
+ #casters button{padding:0 11px;font-size:13px}
+ #divino .eyebrow{letter-spacing:.07em;gap:8px}
+ #exhibit h3{font-size:clamp(31px,9vw,42px)}
+}
+
+#room{scroll-margin-top:18px}
+#room .filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+#room select{width:100%;min-width:0}
+#placeName:not(:empty){margin-bottom:18px;font-size:21px;font-weight:600}
+#results .jump:hover{color:var(--blue)}
+@media(max-width:800px){#room .filters{grid-template-columns:minmax(0,1fr)}}
+
+/* Crônicas dos sacerdotes */
+#exhibit{scroll-margin-top:22px}
+#exhibit #priestName{line-height:1.26}
+#exhibit .chronicle,#divino .chronicle,#inspect .chronicle{
+ color:#eef3fc;font:italic clamp(18px,1.48vw,22px)/1.55 Georgia,"Times New Roman",serif;
+ letter-spacing:0;text-wrap:pretty;margin:16px 0 22px
+}
+#divino .chronicle{font-size:clamp(20px,1.72vw,26px);margin-top:24px}
+#inspect .chronicle{font-size:18px}

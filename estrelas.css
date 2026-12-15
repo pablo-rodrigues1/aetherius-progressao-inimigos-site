@@ -123,9 +123,3 @@ body.reading #pauseElsewhere{display:inline-flex}
  #goToProfile{padding-inline:12px;font-size:13px}
 }
 .still *,.still:before,.still:after,.still *:before,.still *:after,body.stop .space *,body.stop #voyage *{animation-play-state:paused!important}
-@media not all{
- #pauseElsewhere{display:none!important}
- .vapor{transform:none!important}
- .disk:after{opacity:.17}
- .etch .stardust{opacity:.58}
-}

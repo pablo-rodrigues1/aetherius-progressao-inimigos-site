@@ -5,16 +5,18 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#000000">
 <title>Progressão de Inimigos · Aetherius Roleplay</title>
-<meta name="description" content="Guia interativo da progressão de inimigos 2.1 de Aetherius. Consulte 234 masmorras, calcule atributos e explore as regiões de Skyrim.">
+<meta name="description" content="Guia interativo da progressão de inimigos 2.2 de Aetherius. Consulte 234 masmorras, calcule atributos e explore as regiões de Skyrim.">
 <link rel="icon" type="image/webp" href="assets/aetherius-96.webp">
 <link rel="stylesheet" href="universo.css">
 <link rel="stylesheet" href="estrelas.css">
+<link rel="stylesheet" href="eclipse.css">
 <script defer src="galaxia.js"></script>
 <script defer src="catalogo.js"></script>
 <script defer src="gravuras.js"></script>
 <script defer src="sistema.js"></script>
 <script defer src="exterior.js"></script>
 <script defer src="viagem.js"></script>
+<script defer src="eclipse.js"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -30,7 +32,8 @@
   <nav aria-label="Navegação principal">
    <a href="#visao" aria-current="location">Visão geral</a>
    <a href="#masmorras">Masmorras</a>
-   <a href="#combate">Combate</a>
+   <a href="#classes">Classes</a>
+   <a href="#divino">Miraak</a>
    <a href="#mundo">Mundo aberto</a>
    <a href="#sistema">Sistema</a>
   </nav>
@@ -57,9 +60,9 @@
  </div>
  <div class="wrap landing">
   <div class="intro">
-   <div class="eyebrow"><svg aria-hidden="true"><use href="#star"/></svg> Guia interativo <i></i> Versão 2.1</div>
+   <div class="eyebrow"><svg aria-hidden="true"><use href="#star"/></svg> Guia interativo <i></i> Versão 2.2</div>
    <h1>Progressão<br>de Inimigos</h1>
-   <p>Em Skyrim, os inimigos têm nível próprio. Descubra o que espera por você em cada masmorra e como se preparar.</p>
+   <p>Leia a formação inimiga, planeje sua descida e descubra o que espera por você no Templo de Miraak.</p>
    <div class="actions">
     <a class="button primary" href="#visao">Explorar o guia <svg aria-hidden="true"><use href="#down"/></svg></a>
     <a class="button" href="#combate"><svg aria-hidden="true"><use href="#calc"/></svg> Calculadora</a>
@@ -67,7 +70,7 @@
   </div>
   <div class="readings">
    <a href="#masmorras"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m2 38 11-20 6 8 9-17 18 29H2Zm10 0 7-12m3-5 6 3 5-6M6 11h8m-4-4v8"/></svg><span><b>234</b>Masmorras</span></a>
-   <a href="#familias"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 12 30 5l12 19-16 18L5 32l3-20L26 42l4-37"/><g fill="white"><circle cx="8" cy="12" r="2"/><circle cx="30" cy="5" r="2"/><circle cx="42" cy="24" r="2"/><circle cx="26" cy="42" r="2"/><circle cx="5" cy="32" r="2"/></g></svg><span><b>5</b>Categorias</span></a>
+   <a href="#classes"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 12 30 5l12 19-16 18L5 32l3-20L26 42l4-37"/><g fill="white"><circle cx="8" cy="12" r="2"/><circle cx="30" cy="5" r="2"/><circle cx="42" cy="24" r="2"/><circle cx="26" cy="42" r="2"/><circle cx="5" cy="32" r="2"/></g></svg><span><b>9</b>Classes</span></a>
    <a href="#mundo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16"/><path d="M8 24C-18 54 62 17 38 15M14 13l9 3-2 6 6 5-2 4 3 8m8-25-6 4 4 6"/></svg><span><b>1.455</b>Pontos no exterior</span></a>
    <button class="round" id="motion" aria-label="Pausar animações" title="Pausar animações" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></svg></button>
   </div>
@@ -80,7 +83,7 @@
   <div>
    <h2>Você evolui.<br>O mundo fica.</h2>
    <p>Antes, os inimigos acompanhavam o nível do jogador. Até um bandido de nível 1 podia derrubar você em dois segundos.</p>
-   <p>Agora, as masmorras têm faixas próprias. O servidor sorteia o nível de cada inimigo quando a área se renova. Essa escolha vale para todos até a próxima renovação. É o que chamamos de mundo <strong>unleveled</strong>.</p>
+   <p>Agora, as masmorras têm faixas próprias. Quando a área se renova, a posição no percurso ajuda a definir o nível de cada inimigo. Essa escolha vale para todos até a próxima renovação. É o que chamamos de mundo <strong>unleveled</strong>.</p>
   </div>
   <div class="panel">
    <h3>O mesmo bandido</h3>
@@ -88,7 +91,7 @@
    <label for="player">Seu nível <output id="pl" for="player">26</output></label>
    <input id="player" type="range" min="1" max="50" value="26">
    <div id="comparison"></div>
-   <small>Exemplo com um bandido sorteado no nível 5. Trazer um veterano para o grupo também mantém esse valor.</small>
+   <small>Exemplo com um bandido gerado no nível 5. Trazer um veterano para o grupo também mantém esse valor.</small>
   </div>
  </div>
 </section>
@@ -97,10 +100,15 @@
  <p>O nível indicado é o dos inimigos. O tamanho do grupo é uma recomendação para planejar a expedição. Selecione uma constelação para filtrar o catálogo.</p>
  <div id="tiers" aria-label="Categorias de masmorras"></div>
  <small>Cada estrela representa uma família predominante na faixa. O tamanho indica quantas masmorras ela lidera. A barra mostra a participação de cada faixa entre as 234 masmorras. O traço marca a meta de distribuição.</small>
+ <h3 class="minor">Quantos inimigos cabem aqui?</h3>
+ <p>São <strong>6.212 ocupantes de referência</strong> nas 234 masmorras, incluindo chefes. As invocações ficam fora dessa conta. Nas 183 masmorras normais, mais espaço para caminhar e mais áreas conectadas aumentam a população dentro da faixa.</p>
+ <p>As <strong>51 pequenas</strong> recebem de <strong>0 a 8</strong> inimigos, conforme os pontos seguros disponíveis. Essa exceção vale para locais com até uma célula acessível e menos de 3.200.000 unidades² de área navegável.</p>
+ <div id="population"></div>
  <div class="row lookup">
   <h3>Encontre uma masmorra</h3>
   <span id="total" role="status"></span>
  </div>
+ <p>Selecione o nome de um local para ver a população dele no mapa da expedição.</p>
  <div class="filters">
   <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="m16 16 6 6"/></svg><input id="search" type="search" aria-label="Buscar por local, família ou chefe" placeholder="Local, família ou chefe"></label>
   <select id="category" aria-label="Filtrar categoria"><option value="">Todas as categorias</option></select>
@@ -127,13 +135,42 @@
  <dialog id="inspect" aria-labelledby="creature">
   <form method="dialog"><button class="round" aria-label="Fechar gravura">×</button></form>
   <div id="drawing" class="figure"></div>
-  <small id="kind"></small><h3 id="creature"></h3><p id="lore"></p>
+  <small id="kind"></small><h3 id="creature"></h3><p id="plateChronicle" class="chronicle" hidden></p><p id="lore"></p>
   <div class="actions"><button class="round" id="left" aria-label="Gravura anterior">←</button><button class="round" id="right" aria-label="Próxima gravura">→</button><a class="button primary" id="goToProfile" href="#combate">Calcular força</a></div>
  </dialog>
  <details open><summary>Faixas por família</summary><div id="limits"></div></details>
  <details><summary>O que muda nos covis de vampiros?</summary><p>Cinco locais de vampiros dividem a faixa máxima com os covis de sacerdotes. São Bloodlet Throne, Dreadmere Crypt, Haemar’s Shame, Movarth’s Lair e Redwater Den.</p></details>
- <details><summary>Quem fica de fora?</summary><p>Dragões, Thalmor e cães da morte nunca entram nesses encontros. Em Northwatch, que continua Fácil, bandidos substituem Thalmor em 19 postos. Um draugr ocupa o lugar do dragão de Labyrinthian. O Sacerdote Dragão é um morto-vivo humanoide.</p></details>
- <details><summary>O que acontece com chefes e postos especiais?</summary><p>Das 7.333 posições, 240 são de chefe. Em 57 masmorras, um inimigo genérico permitido assume essa função. Chefes hostis confirmados, como Jyrik Gauldurson e Vokun, preservam a identidade. Sem candidato permitido, o posto comum fica vazio.</p></details>
+ <details><summary>Quem fica de fora?</summary><p>Dragões, Thalmor e cães da morte nunca entram nesses encontros. Em Northwatch, que continua Fácil, bandidos substituem Thalmor nos postos de combate. Um draugr ocupa o lugar do dragão de Labyrinthian. O Sacerdote Dragão é um morto-vivo humanoide.</p></details>
+ <details><summary>O que acontece com chefes e postos especiais?</summary><p>Os 6.212 postos de referência incluem os chefes. Chefes hostis confirmados, como Jyrik Gauldurson e Vokun, preservam a identidade. Sem candidato permitido, o posto comum fica vazio.</p></details>
+</section>
+<section id="classes" data-label="Nove classes de combate">
+ <h2>Leia o grupo inimigo</h2>
+ <p>Um draugr com escudo pode segurar a linha. Outro, com um grito, pode romper a sua. A família diz quem você encontrou. A <strong>classe</strong> indica como ele luta.</p>
+ <div id="deck" class="panel">
+  <div id="classArt" class="figure"></div>
+  <div>
+   <div id="dossier" aria-live="polite"></div>
+   <div class="actions"><button class="round" id="prevClass" aria-label="Classe anterior">←</button><button class="round" id="nextClass" aria-label="Próxima classe">→</button><a class="button primary" href="#combate" id="tryClass">Calcular força ↓</a></div>
+  </div>
+  <div id="lineup" aria-label="Escolha uma classe"></div>
+ </div>
+ <p>O servidor reconhece a classe pelas habilidades, pela espécie e pelo equipamento usado. Há <strong>3.651 bases elegíveis</strong> para os encontros. Uma mesma variante pode assumir funções diferentes ao trocar de equipamento. Outras 43 estão em revisão e ficam fora dos grupos.</p>
+ <details><summary>Comparar as nove classes e os três graus</summary><p>Vida e dano por segundo usam multiplicadores. Armadura e resistência mágica recebem ajustes em pontos. O grau se soma à classe. Um Baluarte de elite recebe os dois reforços.</p><div id="factors"></div></details>
+</section>
+<section id="ondas" data-label="Ondas de invocação">
+ <h2>Um aliado a cada seis segundos</h2>
+ <p>Depois do primeiro dano, cada Necromante ou Invocador em combate pode trazer <strong>um auxiliar por onda</strong>. O limite individual aumenta com a dificuldade. Todos os conjuradores juntos podem manter até <strong>16 auxiliares por masmorra</strong>.</p>
+ <div class="panel split ritual">
+  <div id="summon" aria-hidden="true"><div id="sigil"></div><div id="familiar"></div></div>
+  <div>
+   <div class="actions" id="casters"><button aria-pressed="true">Necromante</button><button aria-pressed="false">Invocador</button></div>
+   <label for="waveTier">Dificuldade</label><select id="waveTier"></select>
+   <p id="spawnType"></p><div id="waveCount"></div>
+   <small>Um dono em combate contínuo. O círculo recomeça depois da última onda do exemplo.</small>
+  </div>
+ </div>
+ <div id="waves"></div>
+ <p>Os auxiliares aparecem no nível do dono e desaparecem quando ele morre ou a masmorra se renova. <strong>Não dão XP nem saque.</strong></p>
 </section>
 <section id="combate" data-label="Calculadora de força">
  <h2>Calcule a força de um inimigo</h2>
@@ -143,7 +180,7 @@
    <label for="level">Nível do inimigo <output for="level" id="lvl"></output></label>
    <input id="level" type="range" min="1" max="100" value="38">
    <label for="family">Família</label><select id="family"></select>
-   <label for="role">Papel</label><select id="role"></select>
+   <label for="role">Classe</label><select id="role"></select><small id="outside" hidden>Fora dos grupos. Aqui você vê só a curva de referência da família, sem classe nem bônus de grau.</small>
    <label for="grade">Grau</label><select id="grade"></select>
   </div>
   <div class="readout">
@@ -165,22 +202,19 @@
   <p>Até 500, cada 100 de armadura reduz o dano físico em 16 pontos percentuais. Depois, cada 100 reduz mais dois pontos até o limite de 90% em 1.000. A resistência mágica do perfil chega a 75%. A resistência ao elemento age sobre o que passar pela defesa mágica.</p>
  </details>
 </section>
-<section id="salas" data-label="Papéis, elites e salas">
- <h2>A formação de cada sala</h2>
- <p>O papel depende do equipamento real. Atacantes e guardas lutam de perto ou usam ataques naturais. Um atirador precisa de arco ou besta com munição compatível. Um conjurador precisa de magia ofensiva.</p>
- <p>O grau soma outra camada de poder. Um guarda de elite, por exemplo, recebe tanto a vida extra da função quanto o reforço de elite.</p>
- <div class="panel" id="room">
-  <div class="row"><h3>Simulador de sala</h3><button id="rollRoom"><svg aria-hidden="true"><use href="#refresh"/></svg>Nova geração</button></div>
-  <div class="filters">
-   <select id="roomTier" aria-label="Categoria da sala"></select>
-   <select id="capacity" aria-label="Espaço para as frentes"><option value="2">Sala ampla</option><option value="1">Sala compacta</option></select>
-  </div>
+<section id="salas" data-label="Salas, grupos e elites">
+ <h2>Da entrada ao último baú</h2>
+ <p>A dificuldade sobe conforme o caminho se alonga. O nível se aproxima do teto da categoria, as elites ocupam o trecho final e o chefe guarda o fundo. Experimente mudar o tamanho da masmorra.</p>
+ <div class="panel" id="room" tabindex="-1">
+  <div class="row"><h3>Mapa da expedição</h3><button id="rollRoom"><svg aria-hidden="true"><use href="#refresh"/></svg>Nova formação</button></div>
+  <div class="filters"><select id="roomTier" aria-label="Categoria da masmorra"></select><select id="capacity" aria-label="Tamanho da masmorra"><option value="min">Normal · menor</option><option value="mid" selected>Normal · intermediária</option><option value="max">Normal · maior</option><option value="small">Pequena · exemplo</option></select></div>
+  <div id="placeName"></div>
+  <div id="route"></div>
+  <div class="row legend"><span>● Comum　◇ Elite　✦ Chefe</span><strong id="headcount"></strong></div>
   <div id="formation" aria-live="polite"></div>
-  <small>A · Atacante &nbsp; G · Guarda &nbsp; R · Atirador &nbsp; C · Conjurador &nbsp; ◇ · Elite</small>
+  <small>Cada ponto é um inimigo. Ao escolher um local, você vê a contagem de referência dele. O desenho das salas, os níveis e os grupos, ou parties, são exemplos. A formação real depende do tema e das classes disponíveis.</small>
  </div>
- <p>Cada frente é um grupo que luta junto. Nas faixas altas, a formação prevê duas frentes se houver espaço e postos suficientes. A maquete mostra a formação ideal e sorteia níveis ilustrativos. A masmorra real depende dos pontos existentes e das funções permitidas.</p>
- <details><summary>Composição por categoria</summary><div id="rooms"></div><p>Na versão 2.1, o pulso de dano periódico, o selo contra dano concentrado e o limite de cura passiva ficam desligados.</p></details>
- <details><summary>Multiplicadores de papel e grau</summary><div id="factors"></div></details>
+ <p>Acampamentos favorecem Algozes e Batedores. Covis de vampiros favorecem Sombras e Necromantes. Nas ruínas mecânicas, espere Baluartes e Batedores.</p>
 </section>
 <section id="afinidades" data-label="Fraquezas e resistências">
  <h2>Escolha o elemento certo</h2>
@@ -201,18 +235,19 @@
   </div>
   <div class="myth"><div id="mask" class="figure" aria-hidden="true"></div><span class="eyebrow">Mítico &nbsp; / &nbsp; Nível 100</span><h3>Sacerdote Dragão</h3><button id="priest">Ver gravura</button></div>
  </div>
- <div class="statgrid big"><div><b>13</b>Sacerdotes nomeados</div><div><b>100.000</b>Vida por sacerdote</div><div><b>500</b>Armadura</div><div><b>75%</b>Resistência mágica</div></div>
- <p>Todo sacerdote é chefe e mantém o dano original. Apenas 20% do dano físico e 25% da magia neutra passam por suas defesas. O servidor calcula os bônus válidos para cada golpe.</p>
+ <div class="statgrid big"><div><b>12</b>Sacerdotes Míticos</div><div><b>100.000</b>Vida por Mítico</div><div><b>500</b>Armadura</div><div><b>75%</b>Resistência mágica</div></div>
+ <p>Dos 13 sacerdotes, 12 são chefes Míticos e mantêm o dano original. Miraak pertence ao grau <a class="jump" href="#divino">Divino ↓</a>. Contra os Míticos, apenas 20% do dano físico e 25% da magia neutra passam por suas defesas. O servidor calcula os bônus válidos para cada golpe.</p>
  <div id="durations"></div>
- <small>Estimativas contra um sacerdote. O modelo pressupõe todos vivos, ataques contínuos e contribuição mágica nos primeiros 110 segundos. A faixa varia com o ritmo dos golpes.</small>
+ <small>Estimativas contra um sacerdote Mítico. O modelo pressupõe todos vivos, ataques contínuos e contribuição mágica nos primeiros 110 segundos. A faixa varia com o ritmo dos golpes.</small>
  <div class="minor" id="sacerdotes">
   <div class="eyebrow"><svg aria-hidden="true"><use href="#star"/></svg>Gravuras <i></i> Sacerdotes Dragão</div>
   <h3>Os treze sacerdotes nomeados</h3>
-  <p>Escolha um nome para ver a máscara, o título e o local do encontro. As magias nas gravuras são interpretações artísticas.</p>
+  <p>Doze deles usam uma máscara. Ao vencer, há <strong>5% de chance</strong> de encontrar uma cópia extra no saque compartilhado. Onze máscaras são <strong>Míticas</strong>. A de Miraak é <strong>Divina</strong>. Vahlok não tem máscara própria nem participa do sorteio. A peça equipada pelo chefe é visual. Os efeitos do <strong>Artificer</strong> valem para o jogador que vestir a recompensa.</p>
+  <p>Escolha um sacerdote para ler sua crônica e conhecer a recompensa do encontro. As auras de absorção atingem inimigos próximos em combate, sem drenar jogadores ou auxiliares.</p>
   <div id="pantheon" class="panel">
    <div id="exhibit" aria-live="polite">
     <div id="effigy" class="figure"></div>
-    <div><small id="numeral"></small><h3 id="priestName"></h3><strong id="epithet"></strong><p id="domain"></p>
+    <div><small id="numeral"></small><h3 id="priestName"></h3><strong id="epithet"></strong><p id="domain"></p><p id="priestChronicle" class="chronicle"></p><div id="relic"></div>
      <div class="actions"><button id="priestBack" class="round" aria-label="Sacerdote anterior">←</button><button id="priestNext" class="round" aria-label="Próximo sacerdote">→</button><button id="enlarge">Ampliar</button></div>
     </div>
    </div>
@@ -221,11 +256,41 @@
  </div>
  <details id="notables" open hidden><summary>Outros chefes e seus títulos</summary><div id="bossTitles"></div></details>
 </section>
+<section id="divino" data-label="Divino · Miraak">
+ <div class="apex">
+  <div id="throne" role="img" aria-label="Miraak com máscara de tentáculos, manto, luvas, botas e a espada curva diante de um eclipse."></div>
+  <div>
+   <div class="eyebrow">Nível 100 <i></i> Primeiro Dragonborn</div>
+   <h2>Miraak</h2>
+   <p id="divineChronicle" class="chronicle"></p>
+   <p>Na sala final de seu templo, o único inimigo <strong>Divino</strong> tem dez vezes a vida de um sacerdote Mítico. Acima do Mítico, esse grau terá no máximo <strong>três inimigos</strong>.</p>
+   <div class="health"><b>1.000.000</b> de vida</div>
+   <div class="statgrid"><div><b>50.000</b>Mágicka</div><div><b>1.000</b>Armadura</div><div><b>90%</b>Res. mágica</div><div><b>×3</b>Dano físico, mágico e de voz</div></div>
+   <small>Miraak aparece em escala 1,3, ou seja, 30% maior que um humano.</small>
+  </div>
+ </div>
+ <div class="split minor">
+  <div><h3>Entre a magia e a voz</h3>
+   <p>A cada três segundos em combate, Miraak alterna entre magias e gritos disponíveis. Os gritos compartilham a recarga e não consomem Mágicka.</p>
+   <label for="spell">Conheça os seis feitiços e os três gritos de ataque</label><select id="spell"></select><p id="cast" role="status"></p><small>Dano antes do multiplicador ×3 e das resistências.</small>
+  </div>
+  <div><h3>Quanto tempo ele aguenta?</h3>
+   <label for="allies">Participantes <output id="partySize" for="allies"></output></label><input type="range" id="allies" min="1" max="15" value="10">
+   <label for="dps">Dano/s por pessoa <output id="power" for="dps"></output></label><input type="range" id="dps" min="50" max="200" step="10" value="100">
+   <strong id="survival" role="status"></strong><small>Estimativa com dano médio após defesas e pausas. O tempo real depende do grupo.</small>
+  </div>
+ </div>
+ <div class="panel trophies">
+  <div><h3>30 itens</h3><p>O grupo divide o saque e concorre a dois artefatos Divinos. Os sorteios são independentes. A chance de obter ambos é de 0,25%.</p></div>
+  <div><h3>5% · Máscara</h3><p id="divineMask"></p></div>
+  <div><h3>5% · Espada</h3><p>Absorve até 30 de Vigor por golpe e reduz a resistência a veneno em 50 pontos por 30 segundos. Outro acerto renova a duração.</p></div>
+ </div>
+</section>
 <section id="saque" data-label="Saque, ouro e experiência">
  <div class="split">
   <div><h2>O que o grupo leva?</h2>
    <p>O saque, ou <strong>loot</strong>, varia por faixa. A categoria Muito Fácil tem sua própria seleção de itens. O baú final oferece de dois a seis sorteios.</p>
-   <p>Um sacerdote rende <strong>dez itens para dividir</strong>, mesmo com quinze participantes. Cada jogador elegível recebe 500 pontos de experiência, ou XP. Para os demais inimigos, o servidor usa o nível real e as regras do encontro.</p></div>
+   <p>Um sacerdote Mítico rende <strong>dez itens para dividir</strong>, mesmo com quinze participantes. Cada jogador elegível recebe 500 pontos de experiência, ou XP. Para os demais inimigos, o servidor usa o nível real e as regras do encontro.</p></div>
   <div id="gold"></div>
  </div>
  <details open><summary>Entrega única por geração</summary><p>Imagine que a conexão cai durante o saque. O servidor guarda um recibo e confere o que já entregou antes de concluir a retirada. Mesmo que o pedido se repita, os dez itens continuam sendo dez. Essa propriedade se chama <strong>idempotência</strong>.</p></details>
@@ -262,7 +327,7 @@
   <p>Os grupos se formam perto das rotas, fora da faixa protegida. Se houver poucos postos, o grupo fica menor. O servidor usa apenas as posições existentes.</p><div id="bands"></div>
  </details>
  <h3 class="minor">Qual a chance de um encontro raro?</h3>
- <p>A cada renovação de um ponto terrestre elegível, seis famílias têm 0,25% de chance cada. Troll comum e troll de gelo compartilham 2%. Somados, os encontros especiais representam <strong>3,5%</strong> dos sorteios.</p>
+ <p>A cada renovação de um ponto terrestre elegível, seis famílias têm 0,35% de chance cada. Troll comum e troll de gelo compartilham 2,5%. Somados, os encontros especiais representam <strong>4,6%</strong> dos sorteios.</p>
  <div class="panel">
   <div class="row"><h3 id="draw" role="status">Sorteio terrestre</h3><div class="actions"><button class="primary" id="once">Sortear 1</button><button id="many">Simular 1.000</button><button id="reset">Zerar</button></div></div>
   <div id="distribution"></div>
@@ -299,13 +364,14 @@
 </section>
 <section id="ciclo" data-label="Reaparecimento e gerações">
  <h2>Quando eles voltam?</h2>
+ <p>A repopulação leva <strong>720 min</strong> na masmorra limpa, <strong>180 min</strong> na abandonada e <strong>60 min</strong> no exterior.</p>
  <p>Uma <strong>geração</strong> é o ciclo em que cada posto mantém as escolhas feitas pelo servidor. O perfil reúne nível, família, equipamento, papel, grau e atributos. Sair e entrar de novo preserva essas escolhas.</p>
  <div class="panel">
   <div class="row"><h3>Linha do tempo</h3><select id="mode" aria-label="Cenário da linha do tempo"><option value="12">Masmorra concluída · 12 h</option><option value="3">Masmorra incompleta · 3 h</option><option value="1">Exterior · 1 h</option></select></div>
   <div id="timeline"></div><p role="status" id="moment"></p>
  </div>
  <p>Dentro da masmorra, mortos só voltam com a geração seguinte. O prazo conta com a área vazia. No exterior, a hora começa na morte e o sorteio seguinte depende de alguém na faixa de ativação.</p>
- <p>A preparação da masmorra começa na aproximação da porta, quando identificada. Postos internos a menos de 2.048 unidades de alguém na mesma área aguardam. Um inimigo vivo que perdeu os observadores pode voltar à origem respeitando a distância de segurança. Isso mantém a geração atual.</p>
+ <p>A preparação da masmorra começa na aproximação da porta, quando identificada. Postos internos a menos de 2.048 unidades de alguém na mesma área aguardam. Um inimigo vivo que ficou sem observadores pode voltar à origem respeitando a distância de segurança. Isso mantém a geração atual.</p>
 </section>
 <section id="sistema" data-label="Cliente e servidor">
  <h2>O servidor decide</h2>
@@ -319,13 +385,13 @@
 </section>
 <section id="testes" data-label="Testes e validação">
  <h2>Como foi testado</h2>
- <p>Doze grupos de verificações locais combinaram o servidor, o banco de dados, os componentes de combate e simulações de jogadores. Os testes abaixo distinguem as medições locais do roteiro em jogo.</p>
+ <p>Estas verificações locais cobrem a versão 2.2. A experiência com jogadores ainda precisa ser conferida em jogo.</p>
  <div id="trials"></div>
  <h3 class="minor">Roteiro no servidor oficial</h3>
  <div class="steps">
   <article><h3>1 jogador</h3><p>Observar progressão inicial, caça, distância de aparição e retorno à área. Conferir a mira e a interação nas cinco cidades.</p></article>
   <article><h3>5 jogadores</h3><p>Explorar o Médio e comparar níveis, posições e duração das lutas. Alternar observadores para acompanhar reanimações e invocações até o fim do efeito.</p></article>
-  <article><h3>10 jogadores</h3><p>Dividir as frentes das faixas altas, enfrentar um sacerdote e conferir o tempo, os dez itens compartilhados e a experiência individual.</p></article>
+  <article><h3>10 jogadores</h3><p>Dividir as frentes das faixas altas, enfrentar um sacerdote Mítico e conferir o tempo, os dez itens compartilhados e a experiência individual.</p></article>
  </div>
 </section>
 <section id="glossario" data-label="Glossário">
@@ -336,7 +402,7 @@
 </main>
 <footer class="wrap row">
  <img src="assets/aetherius-512.webp" alt="Aetherius Roleplay">
- <span>Progressão de Inimigos · Versão 2.1</span>
+ <span>Progressão de Inimigos · Versão 2.2</span>
  <a href="#inicio" class="button">Voltar ao topo ↑</a>
 </footer>
 </body>

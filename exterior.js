@@ -1,6 +1,6 @@
 "use strict";
 (() => {
-  const distance=el('distance'), walk=el('walk'), reduce=matchMedia('not all');
+  const distance=el('distance'), walk=el('walk');
   let timer=0;
   function update(){
     const d=+distance.value;
@@ -12,11 +12,11 @@
   function stop(){
     clearInterval(timer);
     timer=0;
-    walk.textContent=reduce.matches?'Próximo limite':'Caminhar';
+    walk.textContent=document.body.classList.contains('stop')?'Próximo limite':'Caminhar';
   }
   distance.oninput=()=>{stop();update()};
   walk.onclick=()=>{
-    if(reduce.matches){
+    if(document.body.classList.contains('stop')){
       distance.value=[6144,4096,4064,0].find(x=>x<+distance.value)??9600;
       update();
     }else if(timer)stop();
@@ -30,7 +30,7 @@
       },40);
     }
   };
-  reduce.addEventListener('change',stop);
+  new MutationObserver(()=>{if(!timer||document.body.classList.contains('stop'))stop()}).observe(document.body,{attributes:true,attributeFilter:['class']});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
   stop();update();
 
@@ -42,7 +42,7 @@
   };
   el('reaction').onchange();
   table('bands',['Categoria','Níveis','Grupo','Formação'],catalogo.groups);
-  table('rare',['Encontro','Níveis','Vida ×','Dano ×','Tipo','Chance'],catalogo.rare.map((r,i)=>[...creature(r),i<6?'0,25%':'2% em conjunto']));
+  table('rare',['Encontro','Níveis','Vida ×','Dano ×','Tipo','Chance'],catalogo.rare.map((r,i)=>[...creature(r),i<6?'0,35%':'2,5% em conjunto']));
 
   const results=Array(8).fill(0);
   const titles=catalogo.rare.slice(0,6).map(r=>r[0]).concat(['Trolls','Fauna usual']);
@@ -50,8 +50,8 @@
     if(!n)results.fill(0);
     let hit;
     for(let i=0;i<n;i++){
-      const roll=Math.random()*400;
-      hit=roll<6?Math.floor(roll):roll<14?6:7;
+      const roll=Math.random()*10000;
+      hit=roll<210?Math.floor(roll/35):roll<460?6:7;
       results[hit]++;
     }
     const total=results.reduce((sum,x)=>sum+x),special=total-results[7];

@@ -16,7 +16,6 @@
     glints.append(point);
   }
   const control = document.querySelector('#motion');
-  const motion = matchMedia('not all');
   const small = matchMedia('(max-width:800px)');
   let seed = 112358;
   const random = () => (seed = (1664525*seed + 1013904223) >>> 0)/4294967296;
@@ -63,7 +62,7 @@
     gl.deleteShader(shader);
   }
   function createGl(){
-    if(gl || motion.matches) return;
+    if(gl) return;
     gl=canvas.getContext('webgl',{antialias:false,alpha:true,depth:false,powerPreference:'low-power'});
     if(!gl) return;
     program=gl.createProgram();
@@ -153,8 +152,8 @@
     traces.style.transformOrigin=(cx-(t.x-rect.x))+'px '+(cy-(t.y-rect.y))+'px';
     for(const item of [field,canvas]){item.width=width*scale;item.height=height*scale}
     background();
-    if(!gl||motion.matches)staticStars();
-    if(gl && !motion.matches){
+    if(!gl)staticStars();
+    if(gl){
       gl.viewport(0,0,canvas.width,canvas.height);
       gl.uniform2f(uniforms.center,cx,cy);
       gl.uniform2f(uniforms.viewport,width,height);
@@ -165,7 +164,6 @@
     render();
   }
   function render(){
-    if(motion.matches) return;
     const angle=roll+.065*dx+.027*Math.sin(time*.24);
     const inclination=tilt+.085*dy+.036*Math.sin(time*.32);
     const turn=time*.103;
@@ -194,14 +192,10 @@
   }
   function sync(){
     cancelAnimationFrame(frame);
-    const reduced=motion.matches;
-    control.hidden=reduced;
-    canvas.hidden=reduced;
-    document.body.classList.toggle('stop',paused||reduced);
+    control.hidden=false;
+    document.body.classList.toggle('stop',paused);
     sky.classList.toggle('still',!visible||document.hidden);
-    if(reduced){
-      for(const el of [disk,veil,field,document.querySelector('#traces')])el.style.removeProperty('transform');
-    }else if(visible&&!document.hidden&&!paused){
+    if(visible&&!document.hidden&&!paused){
       previous=performance.now();
       frame=requestAnimationFrame(animate);
     }
@@ -218,7 +212,6 @@
   });
   canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();gl=null});
   canvas.addEventListener('webglcontextrestored',()=>{createGl();layout()});
-  motion.addEventListener('change',()=>{createGl();layout();sync()});
   document.addEventListener('visibilitychange',sync);
   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(sky);
   new ResizeObserver(layout).observe(sky);

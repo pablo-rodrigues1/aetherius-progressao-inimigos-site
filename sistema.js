@@ -14,8 +14,11 @@ const leaders = {
   GHOST:'Fantasma',ATRONACH:'Atronach',SLAUGHTERFISH:'Peixe assassino'
 };
 const roles = {
-  A:['Atacante',1,0,0,1], G:['Guarda',1.32,55,0,.78],
-  R:['Atirador',.87,-15,0,1.08], C:['Conjurador',.83,-30,6,1.15]
+  B:['Baluarte',1.3,55,0,.78], A:['Algoz',1,0,0,1],
+  R:['Batedor',.88,-15,0,1.11], S:['Sombra',.82,-20,0,1.2],
+  H:['Arauto',.9,-15,4,.92], C:['Arcano',.82,-30,8,1.19],
+  L:['Lâmina Arcana',.98,0,3,1.02], N:['Necromante',.84,-22,6,.99],
+  I:['Invocador',.84,-22,6,.99]
 };
 const grades = [['Comum',1,0,0,1],['Elite',1.42,20,3,1.15],['Chefe',2.5,35,5,1.18]];
 const attributes = ['Nível','Vida','Armadura','Res. mágica (%)','Dano/s'];
@@ -167,7 +170,7 @@ function lookup(offset=0){
   pageIndex=offset;
   const cat=el('category').value,query=normalize(el('search').value);
   [...el('tiers').children].forEach((node,i)=>node.setAttribute('aria-pressed',String(i)===cat));
-  const results=catalogo.places.map(([name,i,f,c])=>[name,i,(leaders[f]||'Indefinida')+(c?' · Centurião':'')])
+  const results=catalogo.places.map(([name,i,f,c,n],index)=>[name,i,(leaders[f]||'Indefinida')+(c?' · Centurião':''),n,index])
     .filter(([name,i,leader])=>(!cat||i===Number(cat))&&normalize(name+' '+leader+' '+(bossByPlace.get(name)||'')).includes(query));
   el('total').textContent=results.length+' de 234';
   el('identified').hidden=cat==='';
@@ -178,8 +181,9 @@ function lookup(offset=0){
   el('next').disabled=offset+1>=pages;
   el('page').textContent=(offset+1)+' / '+pages;
   if(!pages){el('results').textContent='Nenhum resultado. Experimente outra família, local ou categoria.';return}
-  table('results',['Masmorra','Predomínio','Categoria','Nível'],results.slice(6*offset,6*offset+6).map(([name,i,leader])=>[
-    bossByPlace.has(name)?name+'<small>'+bossByPlace.get(name)+'</small>':name,leader,tier[i],span(i)
+  table('results',['Masmorra','Predomínio','Categoria','Nível','Ocupantes'],results.slice(6*offset,6*offset+6).map(([name,i,leader,n,index])=>[
+    '<a class="jump" href="#room" data-place="'+index+'">'+name+' ↘</a>'+
+      (bossByPlace.has(name)?'<small>'+bossByPlace.get(name)+'</small>':''),leader,tier[i],span(i),n+(n<=8?' · pequena':'')
   ]));
 }
 el('category').onchange=el('search').oninput=()=>lookup();
@@ -207,7 +211,7 @@ el('family').value='3';
 function calculate(){
   const level=+el('level').value;
   const family=catalogo.families[+el('family').value];
-  const role=roles[el('role').value],grade=grades[+el('grade').value];
+  const role=roles[el('role').value]||roles.A,grade=grades[+el('grade').value];
   const hi=Math.max(1,catalogo.knots.findIndex(p=>p[0]>=level));
   const a=catalogo.knots[hi-1],b=catalogo.knots[hi];
   const base=a.map((v,i)=>v+(b[i]-v)*(level-a[0])/(b[0]-a[0]));
@@ -231,6 +235,11 @@ function selectProfile(){
   const current=el('role').value;
   el('role').replaceChildren();
   for(const k of catalogo.families[i][1])el('role').add(new Option(roles[k][0],k,false,k===current));
+  const outside=!catalogo.families[i][1];
+  if(outside)el('role').add(new Option('Sem classe de grupo',''));
+  el('role').disabled=el('grade').disabled=outside;
+  if(outside)el('grade').value='0';
+  el('outside').hidden=!outside;
   portrait('figure',i);
   calculate();
 }
@@ -239,27 +248,15 @@ el('grade').onchange=el('role').onchange=el('level').oninput=calculate;
 selectProfile();
 table('curve',attributes,catalogo.knots);
 const mods=['Vida ×','Armadura +','Res. mágica +','Dano ×'];
-table('factors',['Papel ou grau',...mods],[...Object.values(roles),...grades]);
+table('factors',['Classe ou grau',...mods],[...Object.values(roles),...grades]);
 
-// A formação ilustra os postos ideais por frente. Letras minúsculas indicam elites.
-const teams=['AA','AAG','CaAG','cAaG','cRaaG'];
-function roleName(c){
-  return roles[c.toUpperCase()][0]+(c===c.toLowerCase()?' de elite':'');
-}
-table('rooms',['Categoria','Frentes','Por frente'],teams.map((team,i)=>[tier[i],i>2?'Até 2':'1',[...team].map(roleName).join(' · ')]));
-function simulate(){
-  const i=+el('roomTier').value,[lo,hi]=bands[i];
-  el('capacity').disabled=i<3;
-  const fronts=i>2?+el('capacity').value:1;
-  el('formation').innerHTML=Array.from({length:fronts},(_,index)=>
-    '<div class="front"><small>Frente '+(index+1)+'</small><div>'+[...teams[i]].map(c=>{
-      const level=Math.floor(lo+Math.random()*(hi-lo+1));
-      const label=roleName(c)+' · nível '+level;
-      return '<span title="'+label+'" aria-label="'+label+'"><b class="'+(c===c.toLowerCase()?'elite':'')+'">'+c.toUpperCase()+'</b>'+level+'</span>';
-    }).join('')+'</div></div>').join('')+'<small>Chefe genérico · nível '+hi+' · sala do baú</small>';
-}
-el('rollRoom').onclick=el('roomTier').onchange=el('capacity').onchange=simulate;
-simulate();
+// Os totais incluem as pequenas e os chefes, sem auxiliares mágicos.
+const sizes=[[10,20],[15,30],[25,40],[35,60],[55,70]];
+table('population',['Categoria','Normais','Pequenas','Total de locais','Faixa normal','Ocupantes'],tier.map((name,i)=>{
+  const places=catalogo.places.filter(row=>row[1]===i);
+  const small=places.filter(row=>row[4]<=8).length;
+  return [name,places.length-small,small,places.length,sizes[i].join('–'),places.reduce((sum,row)=>sum+row[4],0)];
+}));
 
 const signed=n=>(n>0?'+':'')+n+'%';
 table('matrix',['Família','Fogo','Gelo','Raio',...mods],catalogo.families.map((f,i)=>[names[i],...f.slice(6).map(signed),...f.slice(2,6)]));
@@ -324,20 +321,13 @@ el('mode').onchange=()=>{
 el('mode').onchange();
 
 const tests=[
- ['Classificação','Em 20 gerações das 234 masmorras, todos os locais da faixa máxima tiveram chefes. Nenhuma das 146.660 tentativas selecionou uma criatura proibida.'],
- ['Progressão','A comparação percorreu 18.600 combinações de nível e perfil e confirmou o teto 50 da fauna. Animais neutros reagiram à agressão e os de fuga causaram zero dano.'],
- ['Mundo aberto','Os 1.455 pontos foram conferidos com as zonas protegidas. Em um milhão de sorteios, cada raro ficou próximo de 0,25% e os trolls atingiram 2,012%.'],
- ['Invocações','Em duas vistas simuladas, o dono e o observador acompanharam oito tipos de invocação até a expiração ou morte do dono. Os testes também preservaram reanimações e magias de inimigos.'],
- ['Autoridade','Mensagens indevidas do cliente não alteraram os atributos verificados. O servidor rejeitou consultas inválidas e impediu recompensas sem vítima válida.'],
- ['Persistência','Duas ativações ao mesmo tempo e uma reinstalação conservaram os 24 personagens do cenário e as referências de geração do saque e da experiência.'],
- ['Carga','Em simulações com 10, 30 e 60 participantes, o pico exterior chegou a 211 personagens, com até 16 criações por ciclo.'],
- ['Integração','Classes e Inimigos iniciaram juntos com 20 módulos ativos e nenhuma falha de inicialização. A interface passou nas três resoluções avaliadas.'],
- ['Guardas','Em Whiterun, Solitude, Windhelm, Riften e Markarth, o modelo avaliou 499 personagens. Os alvos indevidos que podiam ser atingidos caíram de 345 para zero na simulação.'],
- ['Distâncias','Em 55 trajetos simulados, as 110 criações exteriores ocorreram entre 4.096 e 6.143 unidades. Em Northwatch, os 23 postos respeitaram o mínimo interno de 2.048.'],
- ['Saque','Após interrupções, reinícios e repetições do pedido, a simulação de inventário com banco real conservou dez itens no destino. A transferência de ouro também foi conferida com armazenamento nativo.'],
- ['Dano','Variar os bônus informados pelo cliente manteve os mesmos danos físico e mágico nos cenários de controle contra jogador e personagem comum.']
+ ['População','O catálogo reúne 234 masmorras e 6.212 postos. Os chefes entram na contagem e os auxiliares de combate ficam de fora.'],
+ ['Classes','A conferência das 3.641 bases elegíveis encontrou uma classe para cada uma. A simulação de 20 gerações comparou vida e dano em todas as faixas.'],
+ ['Ondas','Em 60 salas completas, a simulação chegou a 4.200 ocupantes e 960 invocações, com 16 auxiliares por masmorra.'],
+ ['Máscaras','A comparação com e sem cada peça verificou os efeitos do Artificer, incluindo as auras de absorção e a duração das poções.'],
+ ['Espada de Miraak','O teste conferiu o efeito nos golpes de Miraak e do jogador, inclusive depois da reconexão e ao trocar a mão equipada.']
 ];
-el('trials').innerHTML=tests.map(([name,desc],i)=>'<details><summary><span>T'+(i+1)+'</span>'+name+'</summary><p>'+desc+'</p></details>').join('');
+el('trials').innerHTML=tests.map(([name,desc],i)=>'<details><summary><span>'+two(i+1)+'</span>'+name+'</summary><p>'+desc+'</p></details>').join('');
 const glossary=[
  ['Afinidade','Fraqueza ou resistência a um elemento.'],['Cliente','Jogo instalado no computador do participante.'],
  ['Dano/s','Dano médio por segundo, também chamado de DPS.'],['Dungeon','Masmorra ou local de exploração com uma categoria fixa.'],
